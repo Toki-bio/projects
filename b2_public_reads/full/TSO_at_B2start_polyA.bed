@@ -1,0 +1,8 @@
+track name="TSO_at_B2start_polyA parts of r9_651nt"
+r9_651nt	1	33	TSO	0	+	1	33	120,120,120	1	32	0	template-switch oligo (marks the RNA 5' end) (32 nt)
+r9_651nt	33	212	B2	0	+	33	212	31,119,180	1	179	0	B2 SINE part of the read (aligned to B2A 1-177) (179 nt)
+r9_651nt	207	212	terminator	0	+	207	212	214,39,40	1	5	0	TCTTT/TTTT at the B2 3' end (pol III terminator) (5 nt)
+r9_651nt	212	605	polyA	0	+	212	605	44,160,44	1	393	0	A-tail after the B2, up to the added G/I tail (393 nt)
+r9_651nt	605	614	GI_tail	0	+	605	614	148,103,189	1	9	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (9 nt)
+r9_651nt	614	625	barcode	0	+	614	625	255,127,14	1	11	0	sample barcode (11 nt)
+r9_651nt	625	651	primer	0	+	625	651	120,120,120	1	26	0	RT-primer end (26 nt)

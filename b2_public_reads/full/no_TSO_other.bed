@@ -1,0 +1,5 @@
+track name="no_TSO_other parts of r138_1041nt"
+r138_1041nt	457	638	B2	0	+	457	638	31,119,180	1	181	0	B2 SINE part of the read (aligned to B2A 1-177) (181 nt)
+r138_1041nt	633	638	terminator	0	+	633	638	214,39,40	1	5	0	TCTTT/TTTT at the B2 3' end (pol III terminator) (5 nt)
+r138_1041nt	638	1014	polyA	0	+	638	1014	44,160,44	1	376	0	A-tail after the B2, up to the added G/I tail (376 nt)
+r138_1041nt	1014	1025	GI_tail	0	+	1014	1025	148,103,189	1	11	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (11 nt)

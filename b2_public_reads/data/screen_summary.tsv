@@ -1,0 +1,8 @@
+run	sample	reads	sentinels_ok	shuf_max_bits	b2_reads	b2_per_10k	sense	antisense	b2_sized	b2_sized_sense_from_pos1to5	b2_in_longer
+DRR459924	2 cell embryo_mRNA seq_22	200000	yes	34.8	37263	1863.2	1535	35728	7555	116	29708
+SRR11550233	Mouse Embryonic stem cells , Mettl3 and Mettl14 knock out	200000	yes	34.6	874	43.7	728	146	78	14	796
+SRR14128964	Ctrl-6m_2	200000	yes	34.1	89	4.5	70	19	40	3	49
+SRR16904308	HeLa Fractionation Exp 1 Nuc Rep 1	167578	yes	36.4	3	0.2	2	1	0	0	3
+SRR16904342	Mouse Brain Fractionation Nuclei Rep 1	139605	NO	37.8	11445	819.8	5520	5925	65	29	11380
+SRR30153891	Mouse_hippocampus_nerd_R9_1	200000	yes	36.6	14	0.7	11	3	4	0	10
+SRR30153892	Mouse_hippocampus_standard_R9_1	200000	yes	37.1	1009	50.5	995	14	426	7	583

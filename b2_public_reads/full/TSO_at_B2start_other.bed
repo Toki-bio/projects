@@ -1,0 +1,7 @@
+track name="TSO_at_B2start_other parts of r28_508nt"
+r28_508nt	1	32	TSO	0	+	1	32	120,120,120	1	31	0	template-switch oligo (marks the RNA 5' end) (31 nt)
+r28_508nt	32	205	B2	0	+	32	205	31,119,180	1	173	0	B2 SINE part of the read (aligned to B2A 1-177) (173 nt)
+r28_508nt	205	461	polyA	0	+	205	461	44,160,44	1	256	0	A-tail after the B2, up to the added G/I tail (256 nt)
+r28_508nt	461	470	GI_tail	0	+	461	470	148,103,189	1	9	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (9 nt)
+r28_508nt	470	482	barcode	0	+	470	482	255,127,14	1	12	0	sample barcode (12 nt)
+r28_508nt	482	508	primer	0	+	482	508	120,120,120	1	26	0	RT-primer end (26 nt)

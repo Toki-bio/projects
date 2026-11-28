@@ -1,0 +1,15 @@
+B2 subreads: 11445
+== subreads by 5' class x 3' class
+1365 no_TSO other
+559 no_TSO polyA
+21 no_TSO none
+7695 TSO_at_B2start polyA
+1667 TSO_at_B2start other
+41 TSO_at_B2start none
+68 TSO_upstream polyA
+29 TSO_upstream other
+== molecules (distinct ZMW) by class; empty if ZMW not in headers
+== TSO_at_B2start + polyA: consensus end
+     18 end<165
+   1054 end165-174
+   6623 end>=175

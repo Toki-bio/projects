@@ -1,0 +1,213 @@
+<title>B2 molecules in public long reads</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>/* Layout: rodent project page design (moss and slate), full width, prose at most 120ch, tables scroll in their own box */
+:root{
+  --bg:#f7f8f5; --panel:#ffffff; --fg:#1f2522; --muted:#5d6762; --line:#d9dfdb;
+  --moss:#3f6b4f; --mossSoft:#e3ede6; --slate:#45607a; --rust:#9a4b2e; --amber:#8a6a12;
+  --b2:#1f77b4; --term:#d62728; --pa:#2ca02c; --gi:#9467bd; --bc:#ff7f0e; --tso:#787878;
+  --display:"Literata", Georgia, serif; --body:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --panel:#1b211e; --fg:#e3e9e5; --muted:#9aa6a0; --line:#2e3833;
+  --moss:#7fb592; --mossSoft:#1f3328; --slate:#8fb0cf; --rust:#e08d6c; --amber:#e1c06a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --panel:#1b211e; --fg:#e3e9e5; --muted:#9aa6a0; --line:#2e3833;
+  --moss:#7fb592; --mossSoft:#1f3328; --slate:#8fb0cf; --rust:#e08d6c; --amber:#e1c06a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;overflow-wrap:break-word}
+main{width:100%;display:flex;flex-direction:column;gap:30px}
+.prose p,.prose li,.prose figcaption{max-width:120ch}
+h1{font:650 2.1rem/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:650 1.35rem/1.25 var(--display);margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 10px}
+.eyebrow{font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta{font-size:.86rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere}
+a{color:var(--slate);overflow-wrap:anywhere} a:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:4px;padding:16px 20px}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;margin:6px 0 12px}
+.tw.narrow{max-width:40rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--mossSoft);font-weight:600}
+ul.tight{margin:4px 0 4px;padding-left:22px;display:grid;gap:6px}
+td a{white-space:nowrap}
+details{margin:4px 0} summary{cursor:pointer;padding:4px 0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px}
+figure .scroll{overflow-x:auto} figure svg{min-width:640px;width:100%;height:auto;display:block}
+figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}
+svg .lbl{fill:var(--fg);font:13px var(--body)} svg .lbl.w{fill:#ffffff} svg .sm{fill:var(--muted);font:11.5px var(--mono)}
+svg .s-tso{fill:var(--line);stroke:var(--tso)} svg .s-b2{fill:var(--b2)} svg .s-term{fill:var(--term)} svg .s-pa{fill:var(--pa);opacity:.45}
+svg .s-gi{fill:var(--gi)} svg .s-bc{fill:var(--bc);opacity:.6}
+dl.abbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,28em),1fr));gap:4px 24px;margin:0;font-size:.88rem}
+dl.abbr div{display:flex;gap:8px} dl.abbr dt{font-family:var(--mono);min-width:6.5em;flex-shrink:0} dl.abbr dd{margin:0}
+</style>
+<main>
+<header class="prose"><div class="eyebrow">Rodent projects · R10 · B2 transcripts in public data</div>
+<h1>B2 molecules in public long reads</h1>
+<p class="meta">Whole RNA molecules of the mouse B2 SINE (short interspersed nuclear element) found in public long-read data. Main source: PacBio FLAM-seq (full-length poly(A) and mRNA sequencing) of mouse brain nuclei, run SRR16904342. Files: <a href="https://github.com/Toki-bio/projects/tree/main/b2_public_reads">https://github.com/Toki-bio/projects/tree/main/b2_public_reads</a>.</p></header>
+<section class="answer prose"><h2>In short</h2><ul class="tight">
+<li>In the brain-nuclei FLAM-seq run, 11,445 reads contain B2. In 9,615 of them the template-switch oligo sits right before B2 position 1, so the RNA 5' end is the B2 start (within about 2 nt: the oligo ends in GGG and B2 begins with GGG).</li>
+<li>Most of these molecules run through the B2 terminator (…AAATAAATCTTT) and carry a long A-tail before the G/I tail that the method adds: 190-457 nt (median 335) in the 15 whole molecules of the first alignment below.</li>
+<li>Only 126 reads have other sequence between the oligo and the B2.</li>
+<li>Not shown by these data: which polymerase made them (no pol III test in this study), cap or triphosphate at the 5' end, the genomic copy of origin, or whether the A-tail is added or genomic.</li>
+</ul></section>
+<section class="prose"><h2>How a FLAM-seq read is built</h2>
+<p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
+<figure><div class="scroll"><svg viewBox="0 0 980 92" role="img" aria-label="Read structure: template-switch oligo, B2, terminator, poly(A), G/I tail, barcode, primer">
+<rect class="s-tso" x="10" y="20" width="110" height="30"/><text class="lbl" x="65" y="40" text-anchor="middle">oligo (TSO)</text>
+<rect class="s-b2" x="120" y="20" width="300" height="30"/><text class="lbl w" x="270" y="40" text-anchor="middle">B2, position 1 … 177</text>
+<rect class="s-term" x="390" y="20" width="30" height="30"/>
+<rect class="s-pa" x="420" y="20" width="330" height="30"/><text class="lbl" x="585" y="40" text-anchor="middle">A-tail (poly(A))</text>
+<rect class="s-gi" x="750" y="20" width="70" height="30"/><text class="lbl w" x="785" y="40" text-anchor="middle">G/I</text>
+<rect class="s-bc" x="820" y="20" width="60" height="30"/><text class="lbl" x="850" y="40" text-anchor="middle">barcode</text>
+<rect class="s-tso" x="880" y="20" width="90" height="30"/><text class="lbl" x="925" y="40" text-anchor="middle">RT primer</text>
+<text class="sm" x="405" y="72" text-anchor="middle">TCTTT terminator</text>
+<text class="sm" x="65" y="72" text-anchor="middle">AAGCAGTGG…ACATGGG</text>
+<text class="sm" x="925" y="72" text-anchor="middle">…GTCGTATTACCA</text>
+</svg></div><figcaption>Parts, in order along a read turned to B2 sense. Oligo and primer sequences from the key resources table of Alles et al. 2023; part lengths not to scale.</figcaption></figure></section>
+<section class="prose"><h2>Alignments in ViewAlign</h2>
+<p>Six read classes of SRR16904342 (all 11,445 B2 reads; classes of the first classifier, v1). Each alignment holds the B2A consensus (177 nt) and the first 15 reads of the class by read number, every read turned to B2 sense. "Whole reads" keeps each read from first to last base; "B2 ±45/60 nt" is the B2 with 45 nt before and 60 nt after. The BED track marks the parts of the first read (oligo, B2, terminator, A-tail, G/I tail, barcode, primer); hover a feature for its description and length.</p>
+<div class="tw"><table><thead><tr><th>Class</th><th>Reads in class (v1)</th><th>Rule</th><th>What the alignment shows</th><th>Open</th><th>BED</th></tr></thead><tbody>
+<tr><td><code>TSO_at_B2start_polyA</code></td><td>7,695</td><td>oligo right before B2 position 1; at least 80 % A in the 20 nt after the B2</td><td>Whole B2 molecules: RNA 5&#x27; end at the B2 start, B2 to the terminator, then the A-tail.</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_at_B2start_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20TSO_at_B2start_polyA&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_at_B2start_polyA.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2FTSO_at_B2start_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20TSO_at_B2start_polyA">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/TSO_at_B2start_polyA.bed">TSO_at_B2start_polyA.bed</a></td></tr>
+<tr><td><code>TSO_at_B2start_other</code></td><td>1,667</td><td>oligo right before B2 position 1; the 20 nt after the B2 are not mostly A</td><td>Mostly the same whole molecules with a longer (AAAT)n stretch before TCTTT and the A-tail; a few read on into flank.</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_at_B2start_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20TSO_at_B2start_other&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_at_B2start_other.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2FTSO_at_B2start_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20TSO_at_B2start_other">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/TSO_at_B2start_other.bed">TSO_at_B2start_other.bed</a></td></tr>
+<tr><td><code>TSO_upstream_polyA</code></td><td>68</td><td>oligo found, but other sequence (or a 5&#x27;-shortened B2) between it and the B2</td><td>Mostly B2 molecules that start inside the B2 (5&#x27; part missing), ending in terminator and A-tail.</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_upstream_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20TSO_upstream_polyA&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_upstream_polyA.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2FTSO_upstream_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20TSO_upstream_polyA">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/TSO_upstream_polyA.bed">TSO_upstream_polyA.bed</a></td></tr>
+<tr><td><code>TSO_upstream_other</code></td><td>29</td><td>as above, 3&#x27; end not mostly A</td><td>Short B2 3&#x27; fragments; some read into flank.</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_upstream_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20TSO_upstream_other&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2FTSO_upstream_other.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2FTSO_upstream_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20TSO_upstream_other">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/TSO_upstream_other.bed">TSO_upstream_other.bed</a></td></tr>
+<tr><td><code>no_TSO_polyA</code></td><td>559</td><td>no exact oligo core in the 60 nt before the B2; A-tail after the B2</td><td>Part carry an oligo with read errors (whole molecules); the rest have other sequence before the B2, which ends a longer RNA.</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2Fno_TSO_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20no_TSO_polyA&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2Fno_TSO_polyA.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Fno_TSO_polyA.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20no_TSO_polyA">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/no_TSO_polyA.bed">no_TSO_polyA.bed</a></td></tr>
+<tr><td><code>no_TSO_other</code></td><td>1,365</td><td>no oligo, 3&#x27; end not mostly A</td><td>B2 inside longer reads, flank on both sides (B2 carried in other RNAs).</td><td><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2Fno_TSO_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20whole%20reads%20no_TSO_other&amp;bed=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Ffull%2Fno_TSO_other.bed">whole reads + BED</a><br><a href="https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Fb2_public_reads%2Fno_TSO_other.fa&amp;title=B2%20brain%20nuclei%20FLAM-seq%20pieces%20no_TSO_other">B2 ±45/60 nt</a></td><td><a href="https://raw.githubusercontent.com/Toki-bio/projects/main/b2_public_reads/full/no_TSO_other.bed">no_TSO_other.bed</a></td></tr></tbody></table></div></section>
+<section class="prose"><h2>The BED files</h2>
+<p>One BED per alignment (<code>full/&lt;class&gt;.bed</code>), BED9 plus a description in column 13, which ViewAlign shows on hover. Column 1 is the name of the first read; coordinates are 0-based, half-open, on that read without gaps, so ViewAlign places them through the read's gaps. Parts are found from the alignment file by <code>build_b2_page.py</code>:</p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Colour</th><th>How it is found</th></tr></thead><tbody>
+<tr><td>TSO</td><td>grey</td><td>template-switch oligo AAGCAGTGGTATCAACGCAGAGTACATGGG, found by any of three exact cores in the 80 nt before the B2; ends at the B2 start</td></tr>
+<tr><td>B2</td><td>blue</td><td>the read bases aligned inside the columns spanned by the B2A consensus</td></tr>
+<tr><td>terminator</td><td>red</td><td>last TCTTT or TTTT ending in the last 15 nt of the B2</td></tr>
+<tr><td>polyA</td><td>green</td><td>from the B2 end to the first run of ≥ 5 G</td></tr>
+<tr><td>GI_tail</td><td>purple</td><td>that G run</td></tr>
+<tr><td>barcode</td><td>orange</td><td>bases between the G run and the RT primer</td></tr>
+<tr><td>primer</td><td>grey</td><td>RT-primer end, found by GCTATAGTGAGTCGTATTACCA</td></tr>
+</tbody></table></div></section>
+<section class="prose"><h2>Parts of every read in the alignments</h2>
+<p>Lengths in nt, from <code>full/parts.tsv</code>. "After B2 to G/I tail" is the A-tail in whole molecules; in reads without the oligo it can include genomic flank, so the number of A in it is shown beside it. PacBio reads count long A runs only approximately. Empty = part not found.</p><details><summary><code>TSO_at_B2start_polyA</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r9_651nt</code></td><td>651</td><td>32</td><td>179</td><td>393</td><td>393</td><td>9</td><td>11</td><td>TCTTT</td></tr>
+<tr><td><code>r26_463nt</code></td><td>463</td><td>30</td><td>180</td><td>203</td><td>202</td><td>11</td><td>12</td><td>TCTTT</td></tr>
+<tr><td><code>r61_558nt</code></td><td>558</td><td>30</td><td>176</td><td>190</td><td>183</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r73_535nt</code></td><td>535</td><td>30</td><td>182</td><td>278</td><td>270</td><td>8</td><td>10</td><td></td></tr>
+<tr><td><code>r81_553nt</code></td><td>553</td><td>29</td><td>178</td><td>247</td><td>241</td><td>10</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r90_759nt</code></td><td>759</td><td>32</td><td>178</td><td>397</td><td>396</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r100_706nt</code></td><td>706</td><td>30</td><td>182</td><td>439</td><td>439</td><td>13</td><td>15</td><td>TCTTT</td></tr>
+<tr><td><code>r107_1175nt</code></td><td>1175</td><td>32</td><td>174</td><td>400</td><td>400</td><td>10</td><td>9</td><td>TCTTT</td></tr>
+<tr><td><code>r110_567nt</code></td><td>567</td><td>31</td><td>181</td><td>309</td><td>309</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r112_497nt</code></td><td>497</td><td>31</td><td>177</td><td>242</td><td>242</td><td>10</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r113_714nt</code></td><td>714</td><td>31</td><td>180</td><td>457</td><td>457</td><td>9</td><td>10</td><td>TTTT</td></tr>
+<tr><td><code>r134_2294nt</code></td><td>2294</td><td>31</td><td>181</td><td>359</td><td>357</td><td>10</td><td>11</td><td>TCTTT</td></tr>
+<tr><td><code>r219_691nt</code></td><td>691</td><td>31</td><td>178</td><td>279</td><td>278</td><td>10</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r220_602nt</code></td><td>602</td><td>32</td><td>185</td><td>335</td><td>335</td><td>11</td><td>12</td><td>TCTTT</td></tr>
+<tr><td><code>r247_613nt</code></td><td>613</td><td>31</td><td>178</td><td>356</td><td>356</td><td>10</td><td>11</td><td>TCTTT</td></tr></tbody></table></div></details>
+<details><summary><code>TSO_at_B2start_other</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r28_508nt</code></td><td>508</td><td>31</td><td>173</td><td>256</td><td>245</td><td>9</td><td>12</td><td></td></tr>
+<tr><td><code>r94_754nt</code></td><td>754</td><td>30</td><td>189</td><td>489</td><td>453</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r121_490nt</code></td><td>490</td><td>31</td><td>177</td><td>79</td><td>74</td><td>11</td><td>9</td><td></td></tr>
+<tr><td><code>r284_228nt</code></td><td>228</td><td>35</td><td>176</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r296_926nt</code></td><td>926</td><td>31</td><td>111</td><td>193</td><td>191</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r421_677nt</code></td><td>677</td><td>31</td><td>179</td><td>295</td><td>289</td><td>10</td><td>9</td><td></td></tr>
+<tr><td><code>r528_290nt</code></td><td>290</td><td>29</td><td>162</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r555_350nt</code></td><td>350</td><td>31</td><td>167</td><td>105</td><td>74</td><td>9</td><td>11</td><td></td></tr>
+<tr><td><code>r571_537nt</code></td><td>537</td><td>30</td><td>183</td><td>272</td><td>267</td><td>12</td><td>13</td><td></td></tr>
+<tr><td><code>r629_311nt</code></td><td>311</td><td>31</td><td>174</td><td>61</td><td>27</td><td>8</td><td>10</td><td></td></tr>
+<tr><td><code>r632_477nt</code></td><td>477</td><td>30</td><td>178</td><td>220</td><td>210</td><td>11</td><td>11</td><td></td></tr>
+<tr><td><code>r636_2444nt</code></td><td>2444</td><td>31</td><td>178</td><td>59</td><td>48</td><td>10</td><td>13</td><td></td></tr>
+<tr><td><code>r686_557nt</code></td><td>557</td><td>34</td><td>178</td><td>298</td><td>293</td><td>9</td><td>11</td><td></td></tr>
+<tr><td><code>r708_548nt</code></td><td>548</td><td>31</td><td>179</td><td>290</td><td>280</td><td>11</td><td>10</td><td></td></tr>
+<tr><td><code>r715_686nt</code></td><td>686</td><td>31</td><td>178</td><td>432</td><td>413</td><td>9</td><td>9</td><td></td></tr></tbody></table></div></details>
+<details><summary><code>TSO_upstream_polyA</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r911_458nt</code></td><td>458</td><td>32</td><td>167</td><td>213</td><td>213</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r1172_473nt</code></td><td>473</td><td>32</td><td>175</td><td>220</td><td>220</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r3187_1215nt</code></td><td>1215</td><td>38</td><td>179</td><td>240</td><td>240</td><td>11</td><td>7</td><td>TCTTT</td></tr>
+<tr><td><code>r4331_1068nt</code></td><td>1068</td><td>31</td><td>122</td><td>340</td><td>333</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r5634_643nt</code></td><td>643</td><td>31</td><td>54</td><td>513</td><td>478</td><td>8</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r9243_1714nt</code></td><td>1714</td><td>29</td><td>160</td><td>264</td><td>264</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r9829_483nt</code></td><td>483</td><td>34</td><td>176</td><td>227</td><td>227</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r12895_554nt</code></td><td>554</td><td>37</td><td>173</td><td>296</td><td>296</td><td>11</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r14376_591nt</code></td><td>591</td><td>33</td><td>179</td><td>332</td><td>328</td><td>9</td><td>11</td><td>TCTTT</td></tr>
+<tr><td><code>r16090_505nt</code></td><td>505</td><td>36</td><td>190</td><td>231</td><td>230</td><td>9</td><td>12</td><td>TCTTT</td></tr>
+<tr><td><code>r16753_671nt</code></td><td>671</td><td>32</td><td>171</td><td>420</td><td>416</td><td>10</td><td>11</td><td></td></tr>
+<tr><td><code>r17752_578nt</code></td><td>578</td><td>49</td><td>182</td><td>301</td><td>300</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r19287_398nt</code></td><td>398</td><td>32</td><td>172</td><td>148</td><td>148</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r20306_1012nt</code></td><td>1012</td><td>36</td><td>196</td><td>370</td><td>367</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r21475_557nt</code></td><td>557</td><td>33</td><td>175</td><td>304</td><td>304</td><td>10</td><td>9</td><td>TCTTT</td></tr></tbody></table></div></details>
+<details><summary><code>TSO_upstream_other</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r1773_1974nt</code></td><td>1974</td><td>29</td><td>191</td><td>1708</td><td>569</td><td>10</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r11876_1474nt</code></td><td>1474</td><td>30</td><td>55</td><td>366</td><td>355</td><td>12</td><td>6</td><td></td></tr>
+<tr><td><code>r15769_2452nt</code></td><td>2452</td><td>70</td><td>181</td><td>73</td><td>26</td><td>6</td><td>1679</td><td>TCTTT</td></tr>
+<tr><td><code>r17175_475nt</code></td><td>475</td><td>31</td><td>97</td><td>299</td><td>290</td><td>12</td><td>9</td><td></td></tr>
+<tr><td><code>r21929_1036nt</code></td><td>1036</td><td>30</td><td>138</td><td>197</td><td>55</td><td>5</td><td>223</td><td>TCTTT</td></tr>
+<tr><td><code>r38530_520nt</code></td><td>520</td><td>35</td><td>175</td><td>262</td><td>257</td><td>10</td><td>11</td><td></td></tr>
+<tr><td><code>r43642_1818nt</code></td><td>1818</td><td>72</td><td>178</td><td>603</td><td>185</td><td>6</td><td>804</td><td>TCTTT</td></tr>
+<tr><td><code>r45445_847nt</code></td><td>847</td><td>34</td><td>203</td><td>552</td><td>546</td><td>10</td><td></td><td></td></tr>
+<tr><td><code>r47832_1669nt</code></td><td>1669</td><td>25</td><td>69</td><td>1529</td><td>763</td><td>10</td><td>10</td><td></td></tr>
+<tr><td><code>r50527_336nt</code></td><td>336</td><td>30</td><td>64</td><td>89</td><td>54</td><td>12</td><td>10</td><td></td></tr>
+<tr><td><code>r56705_1054nt</code></td><td>1054</td><td>33</td><td>166</td><td>289</td><td>284</td><td>10</td><td>9</td><td></td></tr>
+<tr><td><code>r70211_1275nt</code></td><td>1275</td><td>31</td><td>124</td><td>160</td><td>153</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r74690_722nt</code></td><td>722</td><td>54</td><td>178</td><td>440</td><td>433</td><td>12</td><td>11</td><td>TCTTT</td></tr>
+<tr><td><code>r74906_1571nt</code></td><td>1571</td><td>30</td><td>80</td><td>309</td><td>105</td><td>5</td><td>1120</td><td></td></tr>
+<tr><td><code>r75037_606nt</code></td><td>606</td><td>31</td><td>176</td><td>353</td><td>344</td><td>9</td><td>15</td><td></td></tr></tbody></table></div></details>
+<details><summary><code>no_TSO_polyA</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r274_954nt</code></td><td>954</td><td></td><td>164</td><td>143</td><td>140</td><td>18</td><td>10</td><td></td></tr>
+<tr><td><code>r948_1219nt</code></td><td>1219</td><td>31</td><td>174</td><td>392</td><td>390</td><td>10</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r1205_742nt</code></td><td>742</td><td>31</td><td>176</td><td>177</td><td>149</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r1264_612nt</code></td><td>612</td><td>28</td><td>92</td><td>207</td><td>199</td><td>11</td><td>10</td><td></td></tr>
+<tr><td><code>r1853_765nt</code></td><td>765</td><td></td><td>178</td><td>71</td><td>71</td><td>17</td><td>8</td><td>TCTTT</td></tr>
+<tr><td><code>r2049_439nt</code></td><td>439</td><td>79</td><td>166</td><td>148</td><td>146</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r2517_2994nt</code></td><td>2994</td><td></td><td>170</td><td>161</td><td>157</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r2680_433nt</code></td><td>433</td><td></td><td>118</td><td>269</td><td>262</td><td>11</td><td>9</td><td>TCTTT</td></tr>
+<tr><td><code>r2717_864nt</code></td><td>864</td><td>29</td><td>206</td><td>506</td><td>506</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r2774_510nt</code></td><td>510</td><td>28</td><td>178</td><td>258</td><td>257</td><td>9</td><td>11</td><td>TCTTT</td></tr>
+<tr><td><code>r2797_1085nt</code></td><td>1085</td><td></td><td>181</td><td>264</td><td>264</td><td>20</td><td>13</td><td>TCTTT</td></tr>
+<tr><td><code>r2854_435nt</code></td><td>435</td><td></td><td>95</td><td>295</td><td>293</td><td>9</td><td>10</td><td>TCTTT</td></tr>
+<tr><td><code>r2883_1480nt</code></td><td>1480</td><td></td><td>159</td><td>251</td><td>248</td><td>14</td><td>7</td><td>TCTTT</td></tr>
+<tr><td><code>r3356_1504nt</code></td><td>1504</td><td>29</td><td>181</td><td>551</td><td>550</td><td>9</td><td></td><td>TCTTT</td></tr>
+<tr><td><code>r3423_2961nt</code></td><td>2961</td><td></td><td>178</td><td>348</td><td>128</td><td>5</td><td>350</td><td>TCTTT</td></tr></tbody></table></div></details>
+<details><summary><code>no_TSO_other</code> (15 reads)</summary><div class="tw"><table><thead><tr><th>Read</th><th>Length</th><th>TSO</th><th>B2</th><th>After B2 to G/I tail</th><th>A in it</th><th>G/I</th><th>Barcode</th><th>Terminator</th></tr></thead><tbody><tr><td><code>r138_1041nt</code></td><td>1041</td><td></td><td>181</td><td>376</td><td>123</td><td>11</td><td></td><td>TCTTT</td></tr>
+<tr><td><code>r201_1227nt</code></td><td>1227</td><td></td><td>176</td><td>278</td><td>266</td><td>12</td><td>11</td><td></td></tr>
+<tr><td><code>r206_513nt</code></td><td>513</td><td></td><td>95</td><td>344</td><td>340</td><td>30</td><td></td><td></td></tr>
+<tr><td><code>r318_1238nt</code></td><td>1238</td><td></td><td>169</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r345_1345nt</code></td><td>1345</td><td></td><td>94</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r427_1000nt</code></td><td>1000</td><td></td><td>177</td><td>651</td><td>239</td><td>11</td><td>9</td><td></td></tr>
+<tr><td><code>r557_807nt</code></td><td>807</td><td></td><td>164</td><td>362</td><td>351</td><td>9</td><td>10</td><td></td></tr>
+<tr><td><code>r644_1424nt</code></td><td>1424</td><td></td><td>167</td><td>250</td><td>65</td><td>6</td><td>396</td><td></td></tr>
+<tr><td><code>r940_1100nt</code></td><td>1100</td><td></td><td>164</td><td>189</td><td>174</td><td>11</td><td>10</td><td></td></tr>
+<tr><td><code>r982_1299nt</code></td><td>1299</td><td></td><td>177</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r1010_2028nt</code></td><td>2028</td><td></td><td>196</td><td></td><td>0</td><td></td><td></td><td>TCTTT</td></tr>
+<tr><td><code>r1109_1935nt</code></td><td>1935</td><td></td><td>174</td><td>157</td><td>84</td><td>9</td><td>15</td><td></td></tr>
+<tr><td><code>r1174_2218nt</code></td><td>2218</td><td></td><td>164</td><td>577</td><td>138</td><td>5</td><td></td><td></td></tr>
+<tr><td><code>r1242_542nt</code></td><td>542</td><td></td><td>166</td><td></td><td>0</td><td></td><td></td><td></td></tr>
+<tr><td><code>r1334_1109nt</code></td><td>1109</td><td></td><td>169</td><td>556</td><td>197</td><td>9</td><td>10</td><td></td></tr></tbody></table></div></details></section>
+<section class="prose"><h2>All B2 reads of the run (corrected classifier, v2)</h2>
+<p>v2 finds the oligo with one of three cores (so a read error does not hide it) and finds the A-tail after an A/T-rich linker. From <code>data/summary_v2.txt</code>.</p>
+<div class="tw narrow"><table><thead><tr><th>5' class, 3' class</th><th>Reads</th></tr></thead><tbody><tr><td><code>no_TSO other</code></td><td>1,262</td></tr>
+<tr><td><code>no_TSO polyA_direct</code></td><td>315</td></tr>
+<tr><td><code>no_TSO polyA_after_ATtail</code></td><td>106</td></tr>
+<tr><td><code>no_TSO none</code></td><td>21</td></tr>
+<tr><td><code>TSO_at_B2start polyA_direct</code></td><td>7,501</td></tr>
+<tr><td><code>TSO_at_B2start polyA_after_ATtail</code></td><td>1,526</td></tr>
+<tr><td><code>TSO_at_B2start other</code></td><td>547</td></tr>
+<tr><td><code>TSO_at_B2start none</code></td><td>41</td></tr>
+<tr><td><code>TSO_upstream polyA_direct</code></td><td>76</td></tr>
+<tr><td><code>TSO_upstream other</code></td><td>32</td></tr>
+<tr><td><code>TSO_upstream polyA_after_ATtail</code></td><td>18</td></tr></tbody></table></div>
+<p>Whole molecules (oligo at B2 start + A-tail) with TCTTT or TTTT in the 12 nt before the A-tail: terminator no: 2,765; terminator yes: 6,262. Reads are counted, not molecules: neither the ENA nor the SRA copy keeps the PacBio molecule names, and GEO says consensus reads were made, so the file may already hold one read per molecule (not established).</p></section>
+<section class="prose"><h2>B2 in other public long-read runs</h2>
+<p>First 200,000 reads per run (whole run if smaller), searched with ssearch36 against the B2A consensus and five shuffled copies; a read has B2 if its best hit scores ≥ 35 bits (shuffled copies reached 34-38). "B2-sized" = less than 100 nt of the read outside the B2. Strand is the B2 orientation on the read: direct-RNA reads keep the RNA strand, cDNA reads may not. From <code>data/screen_summary.tsv</code>.</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Sample</th><th>Reads</th><th>B2 reads</th><th>per 10,000</th><th>B2 sense</th><th>B2 antisense</th><th>B2-sized</th></tr></thead><tbody><tr><td>DRR459924</td><td>2 cell embryo_mRNA seq_22</td><td>200,000</td><td>37,263</td><td>1863.2</td><td>1,535</td><td>35,728</td><td>7,555</td></tr>
+<tr><td>SRR11550233</td><td>Mouse Embryonic stem cells , Mettl3 and Mettl14 knock out</td><td>200,000</td><td>874</td><td>43.7</td><td>728</td><td>146</td><td>78</td></tr>
+<tr><td>SRR14128964</td><td>Ctrl-6m_2</td><td>200,000</td><td>89</td><td>4.5</td><td>70</td><td>19</td><td>40</td></tr>
+<tr><td>SRR16904308</td><td>HeLa Fractionation Exp 1 Nuc Rep 1</td><td>167,578</td><td>3</td><td>0.2</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td>SRR16904342</td><td>Mouse Brain Fractionation Nuclei Rep 1</td><td>139,605</td><td>11,445</td><td>819.8</td><td>5,520</td><td>5,925</td><td>65</td></tr>
+<tr><td>SRR30153891</td><td>Mouse_hippocampus_nerd_R9_1</td><td>200,000</td><td>14</td><td>0.7</td><td>11</td><td>3</td><td>4</td></tr>
+<tr><td>SRR30153892</td><td>Mouse_hippocampus_standard_R9_1</td><td>200,000</td><td>1,009</td><td>50.5</td><td>995</td><td>14</td><td>426</td></tr></tbody></table></div></section>
+<section class="prose"><h2>Abbreviations</h2><dl class="abbr">
+<div><dt>B2</dt><dd>a SINE of mice and relatives, transcribed by RNA polymerase III</dd></div>
+<div><dt>SINE</dt><dd>short interspersed nuclear element</dd></div>
+<div><dt>pol III</dt><dd>RNA polymerase III</dd></div>
+<div><dt>TSO</dt><dd>template-switch oligonucleotide</dd></div>
+<div><dt>FLAM-seq</dt><dd>full-length poly(A) and mRNA sequencing</dd></div>
+<div><dt>G/I tail</dt><dd>guanosine/inosine tail added by FLAM-seq</dd></div>
+<div><dt>RT</dt><dd>reverse transcription</dd></div>
+<div><dt>BED</dt><dd>browser extensible data (interval file)</dd></div>
+<div><dt>nt</dt><dd>nucleotides</dd></div>
+</dl></section></main>

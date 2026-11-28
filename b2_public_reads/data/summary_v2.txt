@@ -1,0 +1,23 @@
+B2 reads: 11445
+== reads by 5' class x 3' class
+1262 no_TSO other
+315 no_TSO polyA_direct
+106 no_TSO polyA_after_ATtail
+21 no_TSO none
+7501 TSO_at_B2start polyA_direct
+1526 TSO_at_B2start polyA_after_ATtail
+547 TSO_at_B2start other
+41 TSO_at_B2start none
+76 TSO_upstream polyA_direct
+32 TSO_upstream other
+18 TSO_upstream polyA_after_ATtail
+== TSO_at_B2start with poly(A) (direct or after A/T tail): terminator motif in the 12 nt before poly(A)
+2765 terminator no
+6262 terminator yes
+== v1 vs v2 5' class (rows = v1, columns = v2)
+1704 no_TSO -> no_TSO
+206 no_TSO -> TSO_at_B2start
+35 no_TSO -> TSO_upstream
+9403 TSO_at_B2start -> TSO_at_B2start
+6 TSO_upstream -> TSO_at_B2start
+91 TSO_upstream -> TSO_upstream

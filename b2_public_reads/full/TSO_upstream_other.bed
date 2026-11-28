@@ -1,0 +1,8 @@
+track name="TSO_upstream_other parts of r1773_1974nt"
+r1773_1974nt	0	29	TSO	0	+	0	29	120,120,120	1	29	0	template-switch oligo (marks the RNA 5' end) (29 nt)
+r1773_1974nt	29	220	B2	0	+	29	220	31,119,180	1	191	0	B2 SINE part of the read (aligned to B2A 1-177) (191 nt)
+r1773_1974nt	215	220	terminator	0	+	215	220	214,39,40	1	5	0	TCTTT/TTTT at the B2 3' end (pol III terminator) (5 nt)
+r1773_1974nt	220	1928	polyA	0	+	220	1928	44,160,44	1	1708	0	A-tail after the B2, up to the added G/I tail (1708 nt)
+r1773_1974nt	1928	1938	GI_tail	0	+	1928	1938	148,103,189	1	10	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (10 nt)
+r1773_1974nt	1938	1948	barcode	0	+	1938	1948	255,127,14	1	10	0	sample barcode (10 nt)
+r1773_1974nt	1948	1974	primer	0	+	1948	1974	120,120,120	1	26	0	RT-primer end (26 nt)

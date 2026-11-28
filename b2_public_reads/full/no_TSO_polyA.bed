@@ -1,0 +1,6 @@
+track name="no_TSO_polyA parts of r274_954nt"
+r274_954nt	593	757	B2	0	+	593	757	31,119,180	1	164	0	B2 SINE part of the read (aligned to B2A 1-177) (164 nt)
+r274_954nt	757	900	polyA	0	+	757	900	44,160,44	1	143	0	A-tail after the B2, up to the added G/I tail (143 nt)
+r274_954nt	900	918	GI_tail	0	+	900	918	148,103,189	1	18	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (18 nt)
+r274_954nt	918	928	barcode	0	+	918	928	255,127,14	1	10	0	sample barcode (10 nt)
+r274_954nt	928	954	primer	0	+	928	954	120,120,120	1	26	0	RT-primer end (26 nt)

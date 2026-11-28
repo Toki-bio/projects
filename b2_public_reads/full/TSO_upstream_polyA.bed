@@ -1,0 +1,7 @@
+track name="TSO_upstream_polyA parts of r911_458nt"
+r911_458nt	1	33	TSO	0	+	1	33	120,120,120	1	32	0	template-switch oligo (marks the RNA 5' end) (32 nt)
+r911_458nt	33	200	B2	0	+	33	200	31,119,180	1	167	0	B2 SINE part of the read (aligned to B2A 1-177) (167 nt)
+r911_458nt	200	413	polyA	0	+	200	413	44,160,44	1	213	0	A-tail after the B2, up to the added G/I tail (213 nt)
+r911_458nt	413	422	GI_tail	0	+	413	422	148,103,189	1	9	0	G/I tail added by FLAM-seq after the poly(A) (reads as G) (9 nt)
+r911_458nt	422	432	barcode	0	+	422	432	255,127,14	1	10	0	sample barcode (10 nt)
+r911_458nt	432	458	primer	0	+	432	458	120,120,120	1	26	0	RT-primer end (26 nt)
