@@ -1,0 +1,16 @@
+== subfamily of best copy: whole molecules (all four brain runs) by assignment status
+ambiguous	B2_Mm1a	7603	0.551
+ambiguous	B2_Mm1t	3549	0.257
+ambiguous	B2_Mm2	674	0.049
+ambiguous	none	1965	0.142
+assigned	B2_Mm1a	1411	0.297
+assigned	B2_Mm1t	1086	0.228
+assigned	B2_Mm2	2240	0.471
+assigned	none	16	0.003
+== subfamily of 2,000 random sear2k copies (genome baseline)
+control	B2_Mm1a	142	0.071
+control	B2_Mm1t	194	0.097
+control	B2_Mm2	591	0.295
+control	none	1073	0.536
+== identity of molecule to best copy (all): share at 100 %, >= 99 %, >= 98 %
+n 18544: 100% 0.604, >=99% 0.702, >=98% 0.811

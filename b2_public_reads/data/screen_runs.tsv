@@ -1,0 +1,23 @@
+run	study	sample_title	fastq_ftp
+SRR30153891	PRJNA1145116	Mouse_hippocampus_nerd_R9_1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR301/091/SRR30153891/SRR30153891_1.fastq.gz
+SRR30153892	PRJNA1145116	Mouse_hippocampus_standard_R9_1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR301/092/SRR30153892/SRR30153892_1.fastq.gz
+SRR14128964	PRJNA719114	Ctrl-6m_2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR141/064/SRR14128964/SRR14128964_1.fastq.gz
+DRR459924	PRJDB15682	2 cell embryo_mRNA seq_22	ftp.sra.ebi.ac.uk/vol1/fastq/DRR459/DRR459924/DRR459924_1.fastq.gz
+SRR32515632	PRJNA1229591	Round spermatids, Tent5c wt/wt, rep3	ftp.sra.ebi.ac.uk/vol1/fastq/SRR325/032/SRR32515632/SRR32515632_1.fastq.gz
+SRR11550233	PRJNA497103	Mouse Embryonic stem cells , Mettl3 and Mettl14 knock out	ftp.sra.ebi.ac.uk/vol1/fastq/SRR115/033/SRR11550233/SRR11550233_1.fastq.gz
+SRR16904308	PRJNA779378	HeLa Fractionation Exp 1 Nuc Rep 1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/008/SRR16904308/SRR16904308_subreads.fastq.gz
+SRR16904342	PRJNA779378	Mouse Brain Fractionation Nuclei Rep 1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/042/SRR16904342/SRR16904342_subreads.fastq.gz
+SRR16904343	PRJNA779378	Mouse Brain Fractionation Nuclei Rep 2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/043/SRR16904343/SRR16904343_subreads.fastq.gz
+SRR16904344	PRJNA779378	Mouse Brain Fractionation Cyto Rep 1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/044/SRR16904344/SRR16904344_subreads.fastq.gz
+SRR16904345	PRJNA779378	Mouse Brain Fractionation Cyto Rep 2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/045/SRR16904345/SRR16904345_subreads.fastq.gz
+SRR30552057	PRJNA1157193	N1_PAIsoseq	ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/057/SRR30552057/SRR30552057_subreads.fastq.gz
+SRR9130402	PRJNA529588	Single GV oocyte	ftp.sra.ebi.ac.uk/vol1/fastq/SRR913/002/SRR9130402/SRR9130402_subreads.fastq.gz
+SRR20307262	PRJNA860296	paiso_GV_ctr_F3_8_SMRTCell1541	ftp.sra.ebi.ac.uk/vol1/fastq/SRR203/062/SRR20307262/SRR20307262_subreads.fastq.gz
+SRR14525752	PRJNA729864	Cnot8 KO 24h rep1 rep2 subreads	ftp.sra.ebi.ac.uk/vol1/fastq/SRR145/052/SRR14525752/SRR14525752_subreads.fastq.gz
+SRR23943001	PRJNA947647	L2 oocyte replicate 1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR239/001/SRR23943001/SRR23943001_1.fastq.gz
+SRR23254863	PRJNA928732	Library_8_High_Fuctose_Sample	ftp.sra.ebi.ac.uk/vol1/fastq/SRR232/063/SRR23254863/SRR23254863_1.fastq.gz
+SRR26622714	PRJNA1034151	mouse12, F, cortex	ftp.sra.ebi.ac.uk/vol1/fastq/SRR266/014/SRR26622714/SRR26622714_1.fastq.gz
+SRR16948646	PRJNA780496	Mouse Brain Cortex - WT_Rep1	ftp.sra.ebi.ac.uk/vol1/fastq/SRR169/046/SRR16948646/SRR16948646_1.fastq.gz
+SRR30548668	PRJNA1157309	ZAR1_PAIso-seq2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR305/068/SRR30548668/SRR30548668_subreads.fastq.gz
+SRR35421559	PRJNA1329216	Pan2_2-cell_PAIso-seq2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR354/059/SRR35421559/SRR35421559_subreads.fastq.gz
+SRR33081575	PRJNA1249412	Pan2_RS_PAIso-seq2	ftp.sra.ebi.ac.uk/vol1/fastq/SRR330/075/SRR33081575/SRR33081575_subreads.fastq.gz

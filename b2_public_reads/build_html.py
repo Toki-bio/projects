@@ -82,6 +82,99 @@ H.append("""<section class="answer prose"><h2>In short</h2><ul class="tight">
                       f"{min(pa)}-{max(pa)}", f"{sorted(pa)[(len(pa) - 1) // 2]}", len(pa),
                       f"{sum(n for n, l in v2 if l.startswith('TSO_upstream')):,}"))
 
+# ---- night 2026-11-29 results ----
+def rows_tsv(fn):
+    return list(csv.DictReader(open(os.path.join(d, "data", fn), encoding="utf-8"), delimiter="\t"))
+
+
+ends = rows_tsv("ends_summary.tsv")
+runs = {r["run"]: r for r in rows_tsv("screen_runs.tsv")}
+METHOD = {"PRJNA779378": "FLAM-seq (PacBio, SMART oligo)", "PRJDB15682": "nanopore cDNA (trimmed reads)",
+          "PRJNA1157309": "PAIso-seq2 (PacBio arrays)", "PRJNA1329216": "PAIso-seq2 (PacBio arrays)",
+          "PRJNA1249412": "PAIso-seq2 (PacBio arrays)", "PRJNA1157193": "PAIso-seq (PacBio)",
+          "PRJNA529588": "PAIso-seq (PacBio)", "PRJNA860296": "PAIso-seq (PacBio)", "PRJNA729864": "PAIso-seq (PacBio subreads)",
+          "PRJNA947647": "nanopore PCR-cDNA", "PRJNA928732": "PALS-NS nanopore cDNA", "PRJNA1034151": "nanopore PCR-cDNA",
+          "PRJNA780496": "nanopore direct RNA", "PRJNA1145116": "nanopore direct RNA (NERD-seq / standard)",
+          "PRJNA719114": "nanopore (GEO: direct RNA)", "PRJNA1229591": "nanopore direct RNA", "PRJNA497103": "nanopore direct RNA"}
+er = []
+for r in sorted(ends, key=lambda x: -(int(x["at_start"]) + int(x["readstart"]))):
+    st = runs.get(r["run"], {}).get("study", "")
+    er.append(f"<tr><td>{esc(r['run'])}</td><td>{esc(r['sample'])}</td><td>{esc(METHOD.get(st, st))}</td><td>{int(r['b2_reads']):,}</td>"
+              f"<td>{esc(r['anchor'])}</td><td>{esc(r['peak_d'])}</td><td>{int(r['at_start']):,}</td><td>{int(r['at_start_polyA']):,}</td>"
+              f"<td>{int(r['readstart']):,}</td><td>{int(r['readstart_polyA']):,}</td></tr>")
+whole_sets = [r for r in ends if int(r["at_start"]) >= 50 or int(r["readstart"]) >= 100]
+
+tails = {}
+for fn in sorted(os.listdir(os.path.join(d, "data"))):
+    m = re.match(r"(SRR\d+)_summary\.txt$", fn)
+    if not m: continue
+    for line in open(os.path.join(d, "data", fn), encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if len(f) == 6 and f[0] in ("b2_whole", "no_b2", "b2_other"):
+            tails[(m.group(1), f[0])] = f
+sc = {}
+for line in open(os.path.join(d, "data", "size_control.txt"), encoding="utf-8"):
+    f = line.rstrip("\n").split("\t")
+    sc[(f[0], f[2])] = {"ins": f[1].replace("insert ", ""), "n": f[3].split()[1], "med": f[5].split()[1], "ge": f[7].split()[1]}
+FRAC = [("SRR16904342", "nuclei 1"), ("SRR16904343", "nuclei 2"), ("SRR16904344", "cytoplasm 1"), ("SRR16904345", "cytoplasm 2")]
+tr = []
+for rn, lab in FRAC:
+    b, o = tails[(rn, "b2_whole")], tails[(rn, "no_b2")]
+    s = sc[(rn, "no_b2_size_matched")]
+    tr.append(f"<tr><td>{rn}</td><td>{lab}</td><td>{int(b[1]):,}</td><td>{b[3]} ({b[2]}-{b[4]})</td><td>{b[5]}</td>"
+              f"<td>{int(o[1]):,}</td><td>{o[3]} ({o[2]}-{o[4]})</td><td>{o[5]}</td><td>{s['ins']}</td><td>{int(s['n']):,}</td><td>{s['med']}</td><td>{s['ge']}</td></tr>")
+
+cs_lines = open(os.path.join(d, "data", "copies_summary.txt"), encoding="utf-8").read().splitlines()
+ctrl = {m.group(1): (int(m.group(2)), int(m.group(3)), int(m.group(4))) for m in
+        (re.match(r"control (ctrl\d): n (\d+), assigned (\d+), assigned to own copy (\d+)", l) for l in cs_lines) if m}
+molr = [re.match(r"(SRR\d+): whole molecules with a hit (\d+), assigned (\d+), distinct copies (\d+)", l) for l in cs_lines]
+molr = [m.groups() for m in molr if m]
+post = open(os.path.join(d, "data", "copies_post.txt"), encoding="utf-8").read().splitlines()
+t2 = [re.match(r"copy (\d+) (\S+) (\d+) (\d+): (\d+) molecules", l) for l in post]
+t2 = [m.groups() for m in t2 if m]
+m3 = re.search(r"measured read tail (\d+);.*?\(tail not genomic\) (\d+);", "\n".join(post))
+mg = re.search(r"closed runs\): n (\d+), median (\d+), 90th pct (\d+)", "\n".join(post))
+amb = {l.split("\t")[0]: int(l.split("\t")[1]) for l in open(os.path.join(d, "data", "copies_ambiguous.tsv"), encoding="utf-8").read().splitlines()}
+sub = [l.split("\t") for l in open(os.path.join(d, "data", "copies_subfamily.txt"), encoding="utf-8").read().splitlines() if l.count("\t") == 3]
+molfam, ctlfam = {}, {}
+for g, fam, n, _ in sub:
+    (ctlfam if g == "control" else molfam)[fam] = (ctlfam if g == "control" else molfam).get(fam, 0) + int(n)
+mt, ct = sum(molfam.values()), sum(ctlfam.values())
+famrows = "\n".join(f"<tr><td>{f}</td><td>{molfam.get(f,0):,} ({100*molfam.get(f,0)/mt:.1f} %)</td><td>{ctlfam.get(f,0):,} ({100*ctlfam.get(f,0)/ct:.1f} %)</td></tr>"
+                    for f in ("B2_Mm1a", "B2_Mm1t", "B2_Mm2", "none"))
+idl = [l for l in open(os.path.join(d, "data", "copies_subfamily.txt"), encoding="utf-8") if l.startswith("n ")][0].strip()
+
+H.append(f"""<section class="answer prose"><h2>Night of 29 November: what the other datasets and the genome add</h2><ul class="tight">
+<li>B2 at the molecule 5' end is found in {len(whole_sets)} of {len(ends)} screened public runs (at least 50 oligo-anchored reads, or at least 100 reads that start with B2). The strongest evidence is in libraries whose 5' oligo marks the RNA end: FLAM-seq brain, nanopore cDNA of oocytes ({int(next(r for r in ends if r['run']=='SRR23943001')['at_start']):,} reads) and cortex ({int(next(r for r in ends if r['run']=='SRR26622714')['at_start']):,}), PAIso-seq and PAIso-seq2 of oocytes, 2-cell embryos and spermatids; most of these carry an A-tail. Direct-RNA runs (no 5' oligo) give weaker evidence, and some (spermatids) show few A-tails. The human HeLa run, a negative control, has {next(r for r in ends if r['run']=='SRR16904308')['b2_reads']} B2 reads. Table below.</li>
+<li>In FLAM-seq brain, whole B2 molecules carry longer A-tails than other RNAs of the same size in both nuclear and both cytoplasmic samples, and they are far more frequent in nuclei.</li>
+<li>Copy search: {sum(int(m[2]) for m in molr):,} of {sum(int(m[1]) for m in molr):,} brain whole molecules are assigned to one genomic copy (control: {ctrl['ctrl0'][2]:,} of {ctrl['ctrl0'][0]:,} known copies assigned to their own copy, none to a wrong one). The paper's testis copies 24 and 29 are among them. For {int(m3.group(2)):,} of {int(m3.group(1)):,} assigned molecules the A-tail is at least 50 nt longer than the A-run in the genome after the copy (median {mg.group(2)} nt), so the tail is added, not genomic.</li>
+<li>Transcribed copies are mostly young: B2_Mm1a is {100*molfam.get('B2_Mm1a',0)/mt:.0f} % of molecules but {100*ctlfam.get('B2_Mm1a',0)/ct:.0f} % of random copies.</li>
+</ul></section>""")
+
+H.append(f"""<section class="prose"><h2>Whole B2 molecules in public long-read datasets</h2>
+<p>Each run: first 200,000 reads (30,000 PAIso-seq2 arrays; whole run if smaller). Every B2 read (best ssearch36 hit to B2A ≥ 35 bits) is turned to B2 sense. A 5' oligo of the library is looked for in the 120 nt before the B2: SMART (…GCAGAGTACAT), ONT strand-switch primer (…GGTGCTGATATTGCT) or Illumina read-1 (…ACGCTCTTCCGATCT, PAIso-seq2). d = nt between that oligo core and the B2; the most common d among B2 hits that start at B2A position 1-3 is the library's peak (the oligo's own tail, a barcode or a UMI). "At 5' end" = B2 starts at position 1-3 and d is within 4 nt of the peak. For reads without any oligo (direct RNA, trimmed cDNA) "B2 starts the read" = B2 starts within the first 25 nt of the read and at position ≤ 25. A-tail = a run of ≥ 10 A within 60 nt after the B2 (A/T-rich linker allowed). From <code>data/ends_summary.tsv</code> (script 14_ends_general.sh).</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Sample</th><th>Method</th><th>B2 reads</th><th>5' oligo</th><th>Peak d</th><th>B2 at 5' end</th><th>…with A-tail</th><th>B2 starts the read</th><th>…with A-tail</th></tr></thead><tbody>
+{''.join(er)}</tbody></table></div>
+<p>In PAIso-seq2, which does not select poly(A), most B2-started reads without an A-tail by this rule continue past the terminator into genomic flank (read-through), so they are not counted as non-polyadenylated B2 RNA.</p></section>""")
+
+H.append(f"""<section class="prose"><h2>A-tail lengths in FLAM-seq brain: nuclei and cytoplasm</h2>
+<p>Rule fixed before results: read oriented by the RT primer; the G/I tail is the last run of ≥ 5 G within 40 nt before the primer; the A-tail is the A-rich stretch before it (walk back while ≥ 8 of the last 10 bases are A). Only reads with the 5' oligo; reads with two primers (joined molecules, 17-25 % of each run) are left out. Size-matched control: reads without B2 whose insert (read length minus tail) lies between the 10th and 90th percentile of the B2-molecule inserts of the same run. Values: n, median (quartiles), share ≥ 200 nt. From <code>data/SRR*_summary.txt</code> and <code>data/size_control.txt</code>.</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Fraction</th><th>B2 whole n</th><th>B2 whole tail</th><th>≥ 200</th><th>All non-B2 n</th><th>Non-B2 tail</th><th>≥ 200</th><th>Size range</th><th>Size-matched non-B2 n</th><th>Median</th><th>≥ 200</th></tr></thead><tbody>
+{''.join(tr)}</tbody></table></div>
+<p>Control with a known answer: reads without B2 have longer tails in nuclei than in cytoplasm, as Alles et al. 2023 report. Short molecules in general carry longer tails, so the fair comparison is with size-matched reads; B2 molecules are longer there too, in all four samples. PacBio counts long A runs only approximately; the same error applies to every read of a run.</p></section>""")
+
+mr = "".join(f"<tr><td>{a}</td><td>{int(b):,}</td><td>{int(c):,}</td><td>{int(e):,}</td></tr>" for a, b, c, e in molr)
+t2r = "".join(f"<tr><td>{a}</td><td>{b}:{int(c):,}-{int(e):,}</td><td>{f}</td></tr>" for a, b, c, e, f in t2)
+H.append(f"""<section class="prose"><h2>Genomic copies of the whole molecules</h2>
+<p>Library: the owner's sear2k B2A copies of GRCm38 (247,800, each with 50 nt of flank; <code>mmu-B2A.bnk</code>). Query: the B2 part of every whole molecule of the four brain runs. blastn (word 11); hits at one genomic place are one copy. A molecule is assigned when its best copy covers ≥ 90 % of it at ≥ 95 % identity and scores ≥ 10 bits more than any other copy. Control: 2,000 random copies searched as queries, exact and with 2 % substitutions: assigned {ctrl['ctrl0'][1]:,} and {ctrl['ctrl2'][1]:,}, to their own copy {ctrl['ctrl0'][2]:,} and {ctrl['ctrl2'][2]:,}. (The UCSC RepeatMasker library was meant to be added; its build failed on a line-ending problem and was left out after the next check showed few molecules lack a library copy.) From <code>data/copies_*.txt</code> (scripts 12, 15, 16).</p>
+<div class="tw narrow"><table><thead><tr><th>Run</th><th>Whole molecules with a hit</th><th>Assigned</th><th>Different copies</th></tr></thead><tbody>{mr}</tbody></table></div>
+<p>Unassigned molecules: {amb.get('margin_below_10_bits',0):,} fail only the 10-bit margin (near-identical copies; {amb.get('exact_tie',0):,} exact ties), {amb.get('identity_below_95',0):,} identity, {amb.get('coverage_below_0.9',0):,} coverage. Identity to the best copy: {esc(idl)}.</p>
+<p>Copies from the owner's 2025 testis Table 2 among the brain molecules (assigned within 300 bp):</p>
+<div class="tw narrow"><table><thead><tr><th>Table 2 copy</th><th>GRCm38</th><th>Molecules</th></tr></thead><tbody>{t2r}</tbody></table></div>
+<p>A-tail origin: for each assigned molecule, the A-rich run in the genome right after the copy (in its 50-nt flank) against the read's A-tail. Genomic runs: median {mg.group(2)} nt, 90th percentile {mg.group(3)} nt, none reaching the flank end. Read tail ≥ genomic run + 50 nt in {int(m3.group(2)):,} of {int(m3.group(1)):,} molecules: the tail is added after transcription.</p>
+<p>RepeatMasker subfamily of the best copy (UCSC mm10 rmsk record overlapping the copy by ≥ 50 nt):</p>
+<div class="tw narrow"><table><thead><tr><th>Subfamily</th><th>Whole molecules</th><th>2,000 random copies</th></tr></thead><tbody>{famrows}</tbody></table></div></section>""")
+
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
 <p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
 <figure><div class="scroll"><svg viewBox="0 0 980 92" role="img" aria-label="Read structure: template-switch oligo, B2, terminator, poly(A), G/I tail, barcode, primer">

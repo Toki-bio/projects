@@ -1,0 +1,6 @@
+copy 20 NC_000070.6 134947766 134947944: 0 molecules
+copy 21 NC_000083.6 32112666 32112839: 1 molecules
+copy 24 NC_000077.6 97993976 97994153: 25 molecules
+copy 29 NC_000067.6 133036101 133036282: 12 molecules
+3prime v2: assigned molecules with a measured read tail 2915; genomic A-run open to flank end 0; read tail >= genomic run + 50 nt (tail not genomic) 2782; otherwise 133; no genomic A-run at all 1031
+genomic A-run length (closed runs): n 2915, median 11, 90th pct 21

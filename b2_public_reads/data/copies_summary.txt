@@ -1,0 +1,25 @@
+control ctrl2: n 2000, assigned 1792, assigned to own copy 1792
+control ctrl0: n 2000, assigned 1818, assigned to own copy 1818
+control queries with any hit ctrl2 2000
+control queries with any hit ctrl0 2000
+SRR16904342: whole molecules with a hit 9027, assigned 2329, distinct copies 1477
+SRR16904343: whole molecules with a hit 8132, assigned 2043, distinct copies 1317
+SRR16904344: whole molecules with a hit 465, assigned 125, distinct copies 120
+SRR16904345: whole molecules with a hit 920, assigned 256, distinct copies 226
+top copies (molecules, all four runs):
+40	NC_000075.6:784762	sear@B2A@NC_000075.6@78476090@78476366@+
+36	NC_000073.6:445493	sear@B2A@NC_000073.6@44549163@44549437@+
+32	NC_000068.7:1206284	sear@B2A@NC_000068.7@120628308@120628585@-
+32	NC_000068.7:1811914	sear@B2A@NC_000068.7@181191333@181191611@-
+29	NC_000068.7:1199803	sear@B2A@NC_000068.7@119980218@119980489@-
+27	NC_000081.6:793267	sear@B2A@NC_000081.6@79326586@79326866@-
+25	NC_000077.6:979940	sear@B2A@NC_000077.6@97993926@97994203@+
+23	NC_000085.6:418703	sear@B2A@NC_000085.6@41870170@41870440@+
+22	NC_000075.6:755363	sear@B2A@NC_000075.6@75536202@75536482@-
+20	NC_000072.6:728141	sear@B2A@NC_000072.6@72814032@72814313@+
+20	NC_000080.6:519945	sear@B2A@NC_000080.6@51994419@51994685@-
+19	NC_000075.6:989441	sear@B2A@NC_000075.6@98944054@98944331@+
+19	NC_000080.6:411295	sear@B2A@NC_000080.6@41129424@41129697@-
+18	NC_000067.6:1713007	sear@B2A@NC_000067.6@171300644@171300918@+
+18	NC_000073.6:1209539	sear@B2A@NC_000073.6@120953810@120954089@+
+3prime: assigned molecules compared 4753; genome < 10 A in next 30 nt while read >= 25 A (tail not genomic): 589; genome >= 20 A in next 30 nt: 1099

@@ -1,0 +1,23 @@
+run	sample	b2_reads	anchor	anchored_reads	peak_d	reads_at_peak	at_start	at_start_polyA	at_start_polyA_term	readstart	readstart_polyA
+DRR459924	2 cell embryo_mRNA seq_22	37263	SMART	4	8	1	1	0	0	23820	16841
+SRR11550233	Mouse Embryonic stem cells , Mettl3 and Mettl14 knock out	874	none	0	NA	0	0	0	0	192	93
+SRR14128964	Ctrl-6m_2	89	none	0	NA	0	0	0	0	44	1
+SRR14525752	Cnot8 KO 24h rep1 rep2 subreads	7658	SMART	99	14	27	79	43	19	39	14
+SRR16904308	HeLa Fractionation Exp 1 Nuc Rep 1	3	none	0	NA	0	0	0	0	0	0
+SRR16904342	Mouse Brain Fractionation Nuclei Rep 1	11445	SMART	9653	4	4172	9515	8922	6194	29	19
+SRR16904343	Mouse Brain Fractionation Nuclei Rep 2	10079	SMART	8578	4	4260	8484	8061	5755	17	13
+SRR16904344	Mouse Brain Fractionation Cyto Rep 1	1302	SMART	536	4	231	505	457	314	9	4
+SRR16904345	Mouse Brain Fractionation Cyto Rep 2	2840	SMART	1022	4	518	979	911	636	5	2
+SRR16948646	Mouse Brain Cortex - WT_Rep1	2893	none	0	NA	0	0	0	0	808	411
+SRR20307262	paiso_GV_ctr_F3_8_SMRTCell1541	105	none	0	NA	0	0	0	0	57	54
+SRR23254863	Library_8_High_Fuctose_Sample	685	ONT	29	0	7	19	9	2	7	1
+SRR23943001	L2 oocyte replicate 1	28574	ONT	19464	29	5535	18312	8068	4200	221	77
+SRR26622714	mouse12, F, cortex	15851	ONT	12624	30	3814	11865	10474	6143	15	14
+SRR30153891	Mouse_hippocampus_nerd_R9_1	14	none	0	NA	0	0	0	0	8	3
+SRR30153892	Mouse_hippocampus_standard_R9_1	1009	none	0	NA	0	0	0	0	746	169
+SRR30548668	ZAR1_PAIso-seq2	2011	ILMN	532	15	211	502	406	199	3	2
+SRR30552057	N1_PAIsoseq	2659	SMART	1613	3	765	1465	1289	841	7	3
+SRR32515632	Round spermatids, Tent5c wt/wt, rep3	978	none	0	NA	0	0	0	0	112	9
+SRR33081575	Pan2_RS_PAIso-seq2	2217	ILMN	240	16	75	184	143	79	3	2
+SRR35421559	Pan2_2-cell_PAIso-seq2	2293	ILMN	618	15	247	569	425	203	0	0
+SRR9130402	Single GV oocyte	192	SMART	124	3	46	89	82	45	2	2

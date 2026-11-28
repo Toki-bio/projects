@@ -1,0 +1,8 @@
+SRR16904342	insert 259-315	no_b2_size_matched	n 802	Q1 63	median 165	Q3 258	share>=200 0.39
+SRR16904342	insert 259-315	b2_whole	n 5589	Q1 230	median 292	Q3 362	share>=200 0.83
+SRR16904343	insert 257-300	no_b2_size_matched	n 184	Q1 179	median 258	Q3 318	share>=200 0.68
+SRR16904343	insert 257-300	b2_whole	n 5788	Q1 275	median 335	Q3 412	share>=200 0.95
+SRR16904344	insert 260-349	no_b2_size_matched	n 464	Q1 18	median 98	Q3 176	share>=200 0.19
+SRR16904344	insert 260-349	b2_whole	n 234	Q1 90	median 192	Q3 279	share>=200 0.49
+SRR16904345	insert 257-310	no_b2_size_matched	n 324	Q1 98	median 189	Q3 240	share>=200 0.44
+SRR16904345	insert 257-310	b2_whole	n 729	Q1 205	median 255	Q3 306	share>=200 0.77

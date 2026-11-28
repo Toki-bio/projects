@@ -1,0 +1,9 @@
+run SRR16904342
+status joined 35404
+status no_G_tail 586
+status not_oriented 22021
+status ok 81596
+== tail length (nt) by group: n, quartile1, median, quartile3, share >= 200 nt (ok reads with TSO only)
+b2_other	1006	56	168	272	0.43
+b2_whole	5589	230	292	362	0.83
+no_b2	58249	47	115	185	0.22
