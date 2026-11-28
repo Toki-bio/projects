@@ -75,11 +75,11 @@ H.append("""<header class="prose"><div class="eyebrow">Rodent projects · R10 ·
 
 H.append("""<section class="answer prose"><h2>In short</h2><ul class="tight">
 <li>In the brain-nuclei FLAM-seq run, %s reads contain B2. In %s of them the template-switch oligo sits right before B2 position 1, so the RNA 5' end is the B2 start (within about 2 nt: the oligo ends in GGG and B2 begins with GGG).</li>
-<li>Most of these molecules run through the B2 terminator (…AAATAAATCTTT) and carry a long A-tail before the G/I tail that the method adds: %s nt (median %s) in the 15 whole molecules of the first alignment below.</li>
+<li>Most of these molecules run through the B2 terminator (…AAATAAATCTTT) and carry a long A-tail before the G/I tail that the method adds: %s nt (median %s) in the %s whole molecules of the first alignment below.</li>
 <li>Only %s reads have other sequence between the oligo and the B2.</li>
 <li>Not shown by these data: which polymerase made them (no pol III test in this study), cap or triphosphate at the 5' end, the genomic copy of origin, or whether the A-tail is added or genomic.</li>
 </ul></section>""" % (f"{int(nb2):,}", f"{sum(n for n, l in v2 if l.startswith('TSO_at_B2start')):,}",
-                      f"{min(pa)}-{max(pa)}", f"{sorted(pa)[(len(pa) - 1) // 2]}",
+                      f"{min(pa)}-{max(pa)}", f"{sorted(pa)[(len(pa) - 1) // 2]}", len(pa),
                       f"{sum(n for n, l in v2 if l.startswith('TSO_upstream')):,}"))
 
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
@@ -107,7 +107,7 @@ for cls, rule, seen in CLASSES:
                 f"<td><a href=\"{esc(full)}\">whole reads + BED</a><br><a href=\"{esc(short)}\">B2 ±45/60 nt</a></td>"
                 f"<td><a href=\"{RAW}full/{cls}.bed\">{cls}.bed</a></td></tr>")
 H.append("""<section class="prose"><h2>Alignments in ViewAlign</h2>
-<p>Six read classes of SRR16904342 (all 11,445 B2 reads; classes of the first classifier, v1). Each alignment holds the B2A consensus (177 nt) and the first 15 reads of the class by read number, every read turned to B2 sense. "Whole reads" keeps each read from first to last base; "B2 ±45/60 nt" is the B2 with 45 nt before and 60 nt after. The BED track marks the parts of the first read (oligo, B2, terminator, A-tail, G/I tail, barcode, primer); hover a feature for its description and length.</p>
+<p>Six read classes of SRR16904342 (all 11,445 B2 reads; classes of the first classifier, v1). Each alignment holds the B2A consensus (177 nt) and the first 15 reads of the class by read number, every read turned to B2 sense. In the whole-read alignment of TSO_at_B2start_polyA, read r134_2294nt was left out (14 reads): it begins with a second molecule joined in front, which shifted all other reads by about 1,800 columns. "Whole reads" keeps each read from first to last base; "B2 ±45/60 nt" is the B2 with 45 nt before and 60 nt after. The BED track marks the parts of the first read (oligo, B2, terminator, A-tail, G/I tail, barcode, primer); hover a feature for its description and length.</p>
 <div class="tw"><table><thead><tr><th>Class</th><th>Reads in class (v1)</th><th>Rule</th><th>What the alignment shows</th><th>Open</th><th>BED</th></tr></thead><tbody>
 %s</tbody></table></div></section>""" % "\n".join(rows))
 
