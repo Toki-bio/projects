@@ -175,6 +175,40 @@ H.append(f"""<section class="prose"><h2>Genomic copies of the whole molecules</h
 <p>RepeatMasker subfamily of the best copy (UCSC mm10 rmsk record overlapping the copy by ≥ 50 nt):</p>
 <div class="tw narrow"><table><thead><tr><th>Subfamily</th><th>Whole molecules</th><th>2,000 random copies</th></tr></thead><tbody>{famrows}</tbody></table></div></section>""")
 
+# ---- pol III dependence and other SINE families ----
+pl = [l.split("|") for l in open(os.path.join(d, "data", "pol3_summary.txt"), encoding="utf-8").read().splitlines() if "|" in l]
+POLNOTE = {"B2": "B2 SINE", "5S": "pol III, needs TFIIIC (positive control; few reads)", "7SL": "pol III",
+           "7SK": "pol III, TFIIIC-independent", "RPPH1": "pol III, TFIIIC-independent", "Gapdh": "pol II", "Actb": "pol II",
+           "tRNA": "mature tRNA (lost by library size)", "U6": "U6 (lost by library size)"}
+prow = []
+for p in pl:
+    name = p[0].strip(); g = {}
+    for part in p[1:5]:
+        f = part.split()
+        g[f[0]] = f[1]
+    rat = re.search(r"ratio 4h ([\d.]+), 24h ([\d.]+)", p[5])
+    prow.append(f"<tr><td>{esc(name)}</td><td>{esc(POLNOTE.get(name, ''))}</td><td>{g['ctrl_4h']}</td><td>{g['dTAG13_4h']}</td><td>{rat.group(1)}</td><td>{g['ctrl_24h']}</td><td>{g['dTAG13_24h']}</td><td>{rat.group(2)}</td></tr>")
+H.append(f"""<section class="prose"><h2>Pol III dependence: TFIIIC depletion in embryonic stem cells</h2>
+<p>Public total RNA-seq of Schnabl-Baumgartner et al. 2026 (GEO GSE297833): mouse embryonic stem cells with GTF3C1 (TFIIIC subunit) tagged for degradation, control or dTAG13 for 4 h and 24 h, 3 replicates each. Read 1 of each run was aligned (bowtie2, very-sensitive-local) to a small panel: the B2A consensus, mature tRNAs, 5S, 7SK, U6, RNase P RNA (RPPH1), 7SL, Gapdh and Actb; values are reads per million reads, mean of 3 replicates. From <code>data/pol3_summary.txt</code>.</p>
+<div class="tw"><table><thead><tr><th>RNA</th><th>Polymerase / role</th><th>Control 4 h</th><th>dTAG13 4 h</th><th>Ratio</th><th>Control 24 h</th><th>dTAG13 24 h</th><th>Ratio</th></tr></thead><tbody>{''.join(prow)}</tbody></table></div>
+<p>B2 RNA falls by about a fifth after TFIIIC loss, with no overlap between replicates; 5S falls more, while the TFIIIC-independent pol III RNAs (7SK, RPPH1) and the pol II mRNAs do not fall. The B2 drop is a lower bound for its pol III part, because these short reads also count B2 sequence inside pol II transcripts.</p></section>""")
+
+os_rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "othersine_summary.tsv"), encoding="utf-8") if l.strip()]
+seen_md5_dup = {"SRR25435221"}            # identical reads to SRR24283328 (same sample.fa md5)
+bad_peak = {r[1] for r in os_rows if r[8] not in ("NA",) and int(r[8]) > 40}
+alns = {fn.split("_")[1]: fn for fn in os.listdir(os.path.join(d, "other_sines")) if fn.endswith("_whole_polyA.fa")}
+orow = []
+for r in sorted(os_rows, key=lambda x: (x[0], -int(x[9]))):
+    fam, run = r[0], r[1]
+    note = "same reads as SRR24283328" if run in seen_md5_dup else ("peak distance not a 5' end" if run in bad_peak else "")
+    link = ""
+    if run in alns:
+        link = f"<a href=\"{esc(va('other_sines/' + alns[run], fam + ' ' + run + ' whole molecules'))}\">alignment</a>"
+    orow.append(f"<tr><td>{esc(fam)}</td><td>{esc(run)}</td><td>{esc(r[2])}</td><td>{int(r[3]):,}</td><td>{int(r[5]):,}</td><td>{esc(r[7])}</td><td>{esc(r[8])}</td><td>{int(r[9]):,}</td><td>{int(r[10]):,}</td><td>{int(r[11]):,}</td><td>{int(r[12]):,}</td><td>{link}</td><td>{note}</td></tr>")
+H.append(f"""<section class="prose"><h2>Other SINE families with a polyadenylation signal and terminator</h2>
+<p>The same screen and whole-molecule test, with SINEBase consensuses (sines.eimb.ru): CAN (carnivores), VES (bats), DIP (jerboas), Rhin-1 (horseshoe bats), TUB (tree shrew), C (lagomorphs), ERE-A (horse), CHRS-1 (ruminants). One run per public long-read study found by a records search; eight Darwin Tree of Life "transcriptomic" runs with mean read length 9-15 kb looked genomic and were left out, and no long-read RNA of moles (TAL) was found. Columns as in the B2 table. The SINEBase consensuses of several families end in their own A-rich tail, so for these families "with A-tail" may include the copy's genomic tail; the 5' result does not depend on it. From <code>data/othersine_summary.tsv</code>.</p>
+<div class="tw"><table><thead><tr><th>SINE</th><th>Run</th><th>Sample</th><th>Reads</th><th>SINE reads</th><th>5' oligo</th><th>Peak d</th><th>At 5' end</th><th>…with A-tail</th><th>SINE starts read</th><th>…with A-tail</th><th>View</th><th>Note</th></tr></thead><tbody>{''.join(orow)}</tbody></table></div></section>""")
+
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
 <p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
 <figure><div class="scroll"><svg viewBox="0 0 980 92" role="img" aria-label="Read structure: template-switch oligo, B2, terminator, poly(A), G/I tail, barcode, primer">

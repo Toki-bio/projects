@@ -1,0 +1,23 @@
+CAN	ERR14857342	Canis lupus familiaris CFA-MM1	200000	yes	14274	713.7	ONT	3	2243	1830	179	126
+CAN	ERR5884020	Canis lupus familiaris full-le	200000	yes	6787	339.4	none	NA	0	0	6	0
+CAN	SRR14437027	Ursus arctos horribilis Model 	200000	yes	28689	1434.5	none	NA	0	0	188	48
+CAN	SRR14601784	Canis lupus familiaris C3	200000	yes	10164	508.2	ONT	0	43	4	19	0
+CAN	SRR15858289	Vulpes ferrilata Vulpes ferril	200000	yes	1914	95.7	ILMN	NA	0	0	565	5
+CAN	SRR24432691	Mustela putorius furo Ferret S	200000	yes	5702	285.1	none	NA	0	0	28	4
+CAN	SRR31429675	Canis lupus familiaris Dog Liv	200000	yes	4255	212.8	none	NA	0	0	86	3
+CAN	SRR33483404	Felis catus catID_22	200000	yes	1260	63.0	none	NA	0	0	60	6
+CAN	SRR34488262	Mustela putorius furo Ferret #	200000	yes	956	47.8	ONT	30	2	0	15	8
+CAN	SRR35887908	Canis lupus familiaris frontal	200000	yes	26894	1344.7	ILMN	28	117	16	1	1
+CAN	SRR40857349	Canis lupus familiaris Frontal	200000	yes	30665	1533.2	none	NA	0	0	447	74
+VES	ERR11242114	Myotis daubentonii c791a8d8-f8	30000	yes	22849	7616.3	none	NA	0	0	24	0
+VES	SRR12062843	Myotis pilosus Myotis_cochlea	200000	yes	14028	701.4	SMART	100	32	28	29	1
+VES	SRR22318483	Myotis pilosus Model organism 	200000	yes	9143	457.1	SMART	6	1	1	6	1
+VES	SRR37547736	Artibeus jamaicensis Model org	200000	yes	2208	110.4	ONT	31	169	94	2	2
+VES	SRR8555046	Phyllostomus discolor Model or	200000	yes	7038	351.9	SMART	84	12	7	14	3
+DIP	SRR13341559	Dipus sagitta Model organism o	200000	yes	11576	578.8	SMART	3	117	64	9	3
+Rhin-1	SRR24283328	Rhinolophus affinis Model orga	200000	yes	3195	159.8	ONT	0	133	14	11	2
+Rhin-1	SRR25435221	Rhinolophus affinis 	200000	yes	3195	159.8	ONT	0	133	14	11	2
+TUB	SRR16148487	Tupaia belangeri 14 day rep1	200000	yes	350	17.5	ONT	2	35	21	6	1
+C	SRR22730714	Oryctolagus cuniculus Model or	200000	yes	13766	688.3	ONT	1	447	167	15	3
+ERE-A	SRR37031054	Equus caballus Model organism 	30000	yes	8763	2921.0	none	NA	0	0	49	3
+CHRS-1	SRR27376319	Bos grunniens x Bos taurus TES	200000	yes	6300	315.0	ONT	2	834	203	27	6
