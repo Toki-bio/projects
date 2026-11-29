@@ -230,8 +230,12 @@ for l in pf:
 PLAB = {("B2", "SRR16904342"): "mouse brain nuclei 1", ("B2", "SRR16904343"): "mouse brain nuclei 2", ("CAN", "ERR14857342"): "dog CFA-MM1 cells",
         ("VES", "SRR37547736"): "Artibeus", ("B1", "SRR16904342"): "mouse brain nuclei 1 (T- control)", ("B1", "SRR16904343"): "mouse brain nuclei 2 (T- control)"}
 prr = []
+o35m = {}
+for l in open(os.path.join(d, "data", "strict_ont35_summary.tsv"), encoding="utf-8").read().splitlines():
+    f = l.split("\t")
+    if len(f) >= 8: o35m[(f[0], f[1])] = (int(f[5]), int(f[7]))
 for k in PLAB:
-    g = t3[k]; s = strict[k]
+    g = t3[k]; s = o35m.get(k, strict[k])   # nanopore runs: proven count after the read A-run >= 35 rule
     pfa = f"proof/{k[0]}_{k[1]}_proof.fa"
     prr.append(f"<tr><td>{k[0]}</td><td>{esc(PLAB[k])}</td><td>{int(g[2]):,}</td><td>{int(g[3]):,}</td><td>{int(g[4]):,}</td><td>{int(g[5]):,}</td><td>{g[8]}</td><td>{int(g[10]):,}</td>"
                f"<td><b>{s[0]:,}</b> ({s[1]:,})</td><td><a href=\"{esc(va(pfa, k[0] + ' ' + k[1] + ' genome copy vs read'))}\">genome vs read</a></td></tr>")
@@ -240,7 +244,26 @@ H.append(f"""<section class="answer prose"><h2>Negative control and per-molecule
 <div class="tw"><table><thead><tr><th>Run</th><th>Fraction</th><th>B2 reads</th><th>B2 at 5' end (share)</th><th>B1 reads</th><th>B1 at 5' end</th><th>B4 reads</th><th>B4 at 5' end</th></tr></thead><tbody>{''.join(negrows)}</tbody></table></div>
 <p><b>Per-molecule proof</b> (the owner's rule): a molecule counts only if its SINE body matches one genome copy uniquely (MAPQ ≥ 20 and second-best score ≤ 90 % of the best) and identically (PacBio: no mismatch; nanopore: ≤ 5 % differences for read errors), and that copy's genome lacks the long A-tail: the read's A-tail is at least 15 nt longer than the A-run after the copy, the genomic run ends within the 100 nt read, and the read does not continue into the copy's own flank after its A-tail (read-through, ≥ 80 % identity over 20 nt). "Shorter T-run" = the read's longest T run at the SINE end is shorter than the genome's, i.e. the RNA ends inside the terminator, as in the 2025 paper's pol III category. The evidence alignments show, for up to 12 copies, the genome copy (body + 100 nt after) directly above a read from it. From <code>data/proof_summary.txt</code> (scripts 27_tail_origin_v3, 28_strict_proof).</p>
 <div class="tw"><table><thead><tr><th>SINE</th><th>Sample</th><th>Whole molecules</th><th>Placed uniquely</th><th>Tail added</th><th>Read-through</th><th>Genomic A-run median</th><th>Added with shorter T-run</th><th>Proven molecules (copies)</th><th>Evidence</th></tr></thead><tbody>{''.join(prr)}</tbody></table></div>
-<p>For CAN and VES the tail lengths are capped by the oligo(dT) primer of nanopore cDNA, and CAN copies can be T+ or T- individually (the lab's CAN paper, as summarised in the project's manuscript_logic.md; not checked here); these copies have not yet been classified one by one. The mapping method was first checked on B2: it finds the same genome copies as the B2 copy library (identical genomic A-run length for 2,063 of 2,071 molecules placed by both).</p></section>""")
+<p>For the nanopore runs (CAN, VES) "Proven molecules" also requires a read A-run ≥ 35 nt (next section: the oligo(dT) primer alone gives 15-24 nt); the other columns are before that rule. Tail lengths on nanopore cDNA are capped by the primer, and CAN copies can be T+ or T- individually (the lab's CAN paper, as summarised in the project's manuscript_logic.md; not checked here); these copies have not yet been classified one by one. The mapping method was first checked on B2: it finds the same genome copies as the B2 copy library (identical genomic A-run length for 2,063 of 2,071 molecules placed by both).</p></section>""")
+
+# ---- CAN T+/T- copies and the nanopore primer rule ----
+o35 = [l.split("\t") for l in open(os.path.join(d, "data", "strict_ont35_summary.tsv"), encoding="utf-8").read().splitlines() if l.strip()]
+tc = [l.split("\t") for l in open(os.path.join(d, "data", "can_tclass_v2.txt"), encoding="utf-8").read().splitlines() if l.count("\t") == 3]
+CLS = ["T+strong", "T+weak", "T-rudimentary", "PAS_noterm", "noPAS", "noPAS_ATTAAA"]
+GRP = [("genome", "all CAN copies in the dog genome (sear)"), ("proven_added_readA35", "proven polyadenylated (read A-run ≥ 35)"),
+       ("placed_not_added", "placed uniquely, tail not proven added"), ("added_but_readA_below35", "tail longer than genome but read A-run < 35")]
+tcm = {(g, c): (int(n), float(s)) for g, c, n, s in tc}
+tcr = []
+for g, lab in GRP:
+    tot = sum(tcm.get((g, c), (0, 0))[0] for c in CLS)
+    tcr.append(f"<tr><td>{esc(lab)}</td><td>{tot:,}</td>" + "".join(f"<td>{100*tcm.get((g, c), (0, 0))[1]:.0f} %</td>" for c in CLS) + "</tr>")
+o35r = "".join(f"<tr><td>{r[0]}</td><td>{r[1]}</td><td>{int(r[3]):,}</td><td>{int(r[5]):,}</td><td>{int(r[7]):,}</td></tr>" for r in o35)
+H.append(f"""<section class="prose"><h2>CAN copies with and without a polyadenylation signal and terminator</h2>
+<p><b>Nanopore cDNA needs one more rule.</b> Its anchored oligo(dT) RT primer gives a read A-run of 15-24 nt by itself (dog run ERR14857342: the main peak of all reads), and it can prime on a short genomic A-run, cutting the read there so that read-through is invisible. A tail on nanopore cDNA therefore counts as added only if the read A-run is also ≥ 35 nt (FLAM-seq is not affected: its G/I tail is added at the true RNA end).</p>
+<div class="tw narrow"><table><thead><tr><th>SINE</th><th>Run</th><th>Proven before</th><th>Proven with read A-run ≥ 35</th><th>Copies</th></tr></thead><tbody>{o35r}</tbody></table></div>
+<p><b>T class of each CAN copy</b> from its own genomic sequence (the lab's T+ definition: AATAAA, then a pol III terminator): window = last 60 nt of the sear hit + the 50-nt 3' flank; T+strong = an AATAAA followed within 40 nt by ≥ 4 T; T+weak = by TCTTT/TTT only; rudimentary = by TCTT only; PAS_noterm = AATAAA without terminator; noPAS = no AATAAA (ATTAAA noted). All 930,097 CAN copies found by sear (github Toki-bio/sear2k) in the dog genome GCF_011100685.1. From <code>data/can_tclass_v2.txt</code> (scripts 29-32).</p>
+<div class="tw"><table><thead><tr><th>Copies</th><th>n</th><th>T+ strong</th><th>T+ weak</th><th>Rudimentary TCTT</th><th>AATAAA, no terminator</th><th>No AATAAA</th><th>Only ATTAAA</th></tr></thead><tbody>{''.join(tcr)}</tbody></table></div>
+<p>Proven polyadenylated CAN copies are mostly T+ (strong T+ twice as frequent as in the genome), but not only. The within-family comparison is weak here because this library is oligo(dT)-primed: every captured molecule had some A-stretch, so "not proven" mostly means "tail not measurably longer than the primer", not "not polyadenylated". A clean T+/T- test needs a library that does not select poly(A) (like PAIso-seq2), which does not exist for dog.</p></section>""")
 
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
 <p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
