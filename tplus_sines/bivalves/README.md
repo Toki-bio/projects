@@ -1,4 +1,4 @@
-# T+ SINE candidates in bivalves: SINEderella runs r2 (ab17e90, therioserver, 2026-11-29, banks without duplicate versions)
+# T+ SINE candidates in bivalves: SINEderella runs r2, M. coruscus r3 (ab17e90, therioserver, 2026-11-29, banks without duplicate versions)
 
 Made by SINEderella main ab17e90 with a species-level bank (all consensuses of the species and genus from SINEdb CONSENSUS_SEQUENCES.fasta).
 Plates: top 100 by bitscore among SINE loci (copies whose flanks were tested unique); a subfamily with fewer than 100 is topped up with grey-zone
@@ -10,19 +10,23 @@ Structure only: invertebrate polyadenylation signals may differ from AATAAA.
 
 - Page: https://toki-bio.github.io/projects/tplus_sines/bivalves/Mytilus_coruscus/report.html
 - Step-1 SubFam plate (chunk consensuses + bank rows): [mcor_allseeds_chunks](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_allseeds_chunks.aln.fa&title=mcor%20step-1%20SubFam%20plate)
+- top100 BivaV-SINE1_MyCa_full: [mcor_BivaV-SINE1_MyCa_full_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_BivaV-SINE1_MyCa_full_top100.aln.fa&title=mcor%20BivaV-SINE1_MyCa_full%20top100)
+- top100 Mcal_SINE-15_Meta: [mcor_Mcal_SINE-15_Meta_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcal_SINE-15_Meta_top100.aln.fa&title=mcor%20Mcal_SINE-15_Meta%20top100)
+- top100 Mcal_SINE-5_V: [mcor_Mcal_SINE-5_V_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcal_SINE-5_V_top100.aln.fa&title=mcor%20Mcal_SINE-5_V%20top100)
 - top100 Mcor_SINE-1_Unknown: [mcor_Mcor_SINE-1_Unknown_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcor_SINE-1_Unknown_top100.aln.fa&title=mcor%20Mcor_SINE-1_Unknown%20top100)
-- top100 Mcor_SINE-2_Meta: [mcor_Mcor_SINE-2_Meta_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcor_SINE-2_Meta_top100.aln.fa&title=mcor%20Mcor_SINE-2_Meta%20top100)
 - top100 Mcor_SINE-4_Deu (T+ candidate): [mcor_Mcor_SINE-4_Deu_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcor_SINE-4_Deu_top100.aln.fa&title=mcor%20Mcor_SINE-4_Deu%20top100)
-- top100 Mcor_SINE-7_V: [mcor_Mcor_SINE-7_V_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mcor_SINE-7_V_top100.aln.fa&title=mcor%20Mcor_SINE-7_V%20top100)
+- top100 Mvir_SINE-3_Unknown: [mcor_Mvir_SINE-3_Unknown_top100.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Falignments%2Fmcor_Mvir_SINE-3_Unknown_top100.aln.fa&title=mcor%20Mvir_SINE-3_Unknown%20top100)
 - Mcor_SINE-4_Deu bottom 37 (r1 top100 rows, edges): [mcor_Mcor_SINE-4_Deu_bottom37.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Fdeu_split%2Fmcor_Mcor_SINE-4_Deu_bottom37.aln.fa&title=Mcor_SINE-4_Deu%20bottom%2037%20%28r1%20top100%20rows%2C%20edges%29)
 - Mcor_SINE-4_Deu upper 63 extended 700 up / 1200 down: [mcor_Mcor_SINE-4_Deu_upper63_extended.aln.fa](https://toki-bio.github.io/MSA-viewer/?url=https%3A%2F%2Fraw.githubusercontent.com%2FToki-bio%2Fprojects%2Fmain%2Ftplus_sines%2Fbivalves%2FMytilus_coruscus%2Fdeu_split%2Fmcor_Mcor_SINE-4_Deu_upper63_extended.aln.fa&title=Mcor_SINE-4_Deu%20upper%2063%20extended%20700%20up%20%2F%201200%20down)
 
 | subfamily | unique-flank copies | AATAAA T+strong | AATAAA T+weak | AATAAA T+ share | ATTAAA T+ share |
 |---|---|---|---|---|---|
-| Mcor_SINE-7_V | 8867 | 380 | 475 | 0.096 | 0.089 |
-| Mcor_SINE-1_Unknown | 5731 | 203 | 231 | 0.076 | 0.049 |
-| Mcor_SINE-2_Meta | 3255 | 53 | 77 | 0.040 | 0.086 |
+| BivaV-SINE1_MyCa_full | 6778 | 296 | 386 | 0.101 | 0.107 |
+| Mcor_SINE-1_Unknown | 5734 | 203 | 232 | 0.076 | 0.049 |
+| Mcal_SINE-15_Meta | 3246 | 52 | 75 | 0.039 | 0.087 |
+| Mcal_SINE-5_V | 3164 | 147 | 161 | 0.097 | 0.067 |
 | Mcor_SINE-4_Deu | 120 | 20 | 74 | 0.783 | 0.058 |
+| Mvir_SINE-3_Unknown | 4 | 0 | 0 | 0.000 | 0.000 |
 
 ## *Magallana gigas*
 
