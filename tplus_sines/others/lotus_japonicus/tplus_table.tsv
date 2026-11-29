@@ -1,4 +1,4 @@
-subfamily	assigned	SINE_loci	AATAAA_any	AATAAA_strong	AATAAA_weak	ATTAAA_any	ATTAAA_strong	ATTAAA_weak	pct_AATAAA_strong	pct_AATAAA_weak	pct_ATTAAA_strong	pct_ATTAAA_weak
-Lj-1	2192	1752	323	96	93	242	77	83	5.5	5.3	4.4	4.7
-Lj-2	349	241	41	12	11	28	6	5	5.0	4.6	2.5	2.1
-Lj-3	378	322	45	10	10	32	9	13	3.1	3.1	2.8	4.0
+subfamily	assigned	SINE_loci	w60_AATAAA_any	w60_AATAAA_strong	w60_AATAAA_weak	w60_ATTAAA_any	w60_ATTAAA_strong	w60_ATTAAA_weak	w60_pct_AATAAA_strong	w60_pct_AATAAA_weak	w60_pct_ATTAAA_strong	w60_pct_ATTAAA_weak	w120_AATAAA_any	w120_AATAAA_strong	w120_AATAAA_weak	w120_ATTAAA_any	w120_ATTAAA_strong	w120_ATTAAA_weak	w120_pct_AATAAA_strong	w120_pct_AATAAA_weak	w120_pct_ATTAAA_strong	w120_pct_ATTAAA_weak
+Lj-1	2192	1752	323	96	93	242	77	83	5.5	5.3	4.4	4.7	348	96	101	245	77	85	5.5	5.8	4.4	4.9
+Lj-2	349	241	41	12	11	28	6	5	5.0	4.6	2.5	2.1	92	15	63	30	7	6	6.2	26.1	2.9	2.5
+Lj-3	378	322	45	10	10	32	9	13	3.1	3.1	2.8	4.0	55	10	12	35	9	15	3.1	3.7	2.8	4.7
