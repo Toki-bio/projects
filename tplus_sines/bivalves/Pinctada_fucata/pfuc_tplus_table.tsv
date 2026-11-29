@@ -1,4 +1,4 @@
-subfamily	assigned	SINE_loci_unique_flanks	grey	windows	AATAAA_T+strong	AATAAA_T+weak	AATAAA_T+any_share	AATAAA_T-rudimentary	AATAAA_PAS_noterm	noPAS_ATTAAA	noPAS	ATTAAA_T+strong	ATTAAA_T+weak	ATTAAA_T+any_share
+subfamily	loci_verdict_rows	SINE_loci_unique_flanks	grey	windows	AATAAA_T+strong	AATAAA_T+weak	AATAAA_T+any_share	AATAAA_T-rudimentary	AATAAA_PAS_noterm	noPAS_ATTAAA	noPAS	ATTAAA_T+strong	ATTAAA_T+weak	ATTAAA_T+any_share
 BivaV-SINE2_Pfu_full	1762	1004	464	1004	502	279	0.778	2	34	34	153	66	45	0.111
 Pfuc_SINE-1_CORE	768	502	160	502	15	8	0.046	1	10	16	452	6	4	0.020
 Pfuc_SINE-2_MD	219	79	120	79	0	0	0.000	0	4	7	68	0	2	0.025
