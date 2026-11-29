@@ -1,0 +1,5 @@
+subfamily	n_full110	obs_strong	obs_strong_or_weak	swapOtherFam_strong_r1/r2/r3	swapOtherFam_sw_r1/r2/r3	randomGenome_strong_r1/r2/r3	randomGenome_sw_r1/r2/r3	term_in_body	term_spanning	term_in_flank	PAS_in_body	PAS_spanning	PAS_in_flank
+BivaV-SINE2_CrGi_full	350	0.497	0.700	0.363/0.406/0.391	0.674/0.703/0.691	0.389/0.383/0.380	0.666/0.680/0.683	76	70	99	237	1	7
+Cgig_SINE-4_CORE	233	0.017	0.026	0.056/0.069/0.052	0.082/0.103/0.086	0.017/0.034/0.026	0.034/0.060/0.043	0	0	6	2	0	4
+SINE_Cgigas_cons_6_DF003576420	38	0.053	0.053	0.026/0.053/0.026	0.053/0.105/0.079	0.000/0.000/0.026	0.026/0.000/0.053	0	0	2	0	0	2
+Cgig_SINE-10_CORE	29	0.069	0.207	0.103/0.034/0.034	0.172/0.103/0.034	0.034/0.034/0.069	0.103/0.069/0.069	0	0	6	1	0	5

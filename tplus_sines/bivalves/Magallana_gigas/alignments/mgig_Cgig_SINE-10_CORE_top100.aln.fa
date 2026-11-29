@@ -5,7 +5,7 @@
 CATGTATTTCCTCACTCCACCCAAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
 --TGAGTGTTTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTCTGGAATGCTTTAAGGTCTGCT-GGGGTAATAATT
 GT-AAAAGCGCTTTGAGAAATGCTTCGGC-ATTTT--AAAAGCGCTATAT-AAAAACTTGCAATTa-ttaattattatta
--t------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 --------------------------
 >Cgig_SINE-10_CORE
 --------------------------------------------------------------------------------
@@ -204,7 +204,7 @@ CATGATTTTCCTCACTCCACCCAAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATGTGAGTG
 TCTGAGTGTCTGAGC-GCCTTAACGACTGCCGCACTGAGAAGGCTCTGGAATGCTATAAGGTCTGCT-GGGGTAATAATT
 GT-AAAAGCGCTTTGAGAAATGCATCAGC-ATTGT--AAAAGAGCTATAT-AAAAA-TTGCAATAataaaataattatat
 cttttgaaagctcatcatgccaatggtttgtaaaacattttctttgctatctctataggataaatcttaccttgtaaaaa
-tgaagagtgttaagattatga-----
+tgaagagtgttaagattatgataa--
 >NC_088853.1:11848603-11849136(+)
 ---tttttctatagtggcagattgaggatagtggaaggaatgaaaactctaattcaaatgtgcagtggggtttatttggg
 gtatgtcaaagttttgatgaTCCCGT----CGGTAGCCGAGTGGTCAAGGTGAAGGACTCATGAC---------------
@@ -241,6 +241,15 @@ CATGAATTTCCTCACTCCACCCAAGTAT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
 GTAAAAAGCGCTTTGAGTAATGCATCAGC-ATTAT--AAAGACGCTATAT-AAAAACTTGCAATTaattaattaatacac
 acaatttttgaacaattctacaaagtgcaatattttacaacgatatgcactatagaaacaaaacagcttttaaagactag
 cgggattctatctcatgacttgtaa-
+>NC_088856.1:16894599-16895113(-)
+taaaaacatgtttgaatgctaatcatatttttacataattttgttgttttaaactcaatatctcttggaaaaatcaaata
+cttcagtttaatgaatttctTGGCGT----CGGTAGCCGAGTGGTTAAGGTGCAGGACTCATGAC---------------
+-------------TGAAAGGTTGTGGGTTCGAACCCTGG----------------------CCTTGGGAAAGACACTTTT
+CATGTATTTCCTTACTTCACCCAAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
+--TGAGTGTCTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTCTGGAATGCTTTAAGGTCTGCT-GCGGTAATAATT
+GT-AAAAGCGCTTTGAGAAATGCATTGC--AATTT--AAAAGCGCTATAT-AAAAACTTGCAATTattattattattatt
+gatacctcataaatttaatttgggtcgtagctgttatgcttattatattttgataaaactaatttcattaatttgtttca
+aaacgtcaacacacattgttgtatc-
 >NC_088855.1:10717495-10717987(-) [grey]
 ----------------------------------------tctaaacatgtaattttcatatcttcttactctgttgaca
 aatcttctgaaaaagctgctTGGTGT----TATAAGAAAATGTATTTTAATAAATGTGACAT------------------
@@ -258,16 +267,7 @@ CATGTATTTCCTCACTCCACCCAAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
 --TGAGTGTCTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTTTGGAATGCTTTAAGGTCTGCT-GGGGTAATAATT
 GT-AAAAGCGCTTTGAGAAATGCATTGC--AATTT--AAAAGCGCTATAT-AAAAACTTGCAATTattattattattata
 atattttcatttcgcaaggggatgctccactttgcggtgcccttgtttaaattatcaagcttaaataagatgattttttt
-ttttactaaataccatccagc-----
->NC_088857.1:19488846-19489338(-) [grey]
------------------------------------------------------atatcttggatacaggataaaccattt
-ctattcttgtttacagcgggGGTCAT----TTTTTCTACGGGGGTCATTTTTCTTCATTTTAAAC--------------A
-TGAAGA-------TTGTGGGTTGTGGGTTCGAATCCTGGCCGCGGTAAGTCGACGTTGTGTCCTTGGGAAAGACACTTTA
-CATGTATTTCCTCACTCCACCCAAGTGTAAAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCGGAATG------
---TGAGTGTTTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTCTGGAATGCTTTAAGGTCTGCT-GGGGTAATAATT
-GT--AAAGCGCTTTGAGAAATGGTTCGCCAATTTT--AAAAGCGCTATAT-AAAAACTTGCAATTattaattattattat
-taaaatttgggcgacttactgattcagtcctgaccgaggaagtgcatgatgcacttgttttcttaaaaatcaggtgaatg
-gctgactgggccttgaaaagggtag-
+ttttactaaataccatccagcctcc-
 >NC_088862.1:17045989-17046552(-)
 tatacatgtacttcttgacacaaccagcttcatgagtaatcttgatgagtaattttaaatgcgaggtattgatgattatt
 atactttttttgaaaagtagTGGCGT----CGGTAGCCGAGTGGTTAAGGTGCAGGACTCATGACCGAAAACTCATGACC
@@ -277,15 +277,15 @@ CATGAATTTCCTCACTCCACCCCAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
 GT-AAAAGCGCTTTGAG-AATGCATCAGC-ATTAT--AAAAGCGCTATAT-AAAAA-TTGCAATTataataaaatattat
 tcctttaaattattcctaaagttcagagttatagctttttcacgtacagccaaactataccacagagtaaaatctgtgct
 atccatccccttgaatactattgct-
->NC_088856.1:16894598-16895121(-)
-taaaaacatgtttgaatgctaatcatatttttacataattttgttgttttaaactcaatatctcttggaaaaatcaaata
-cttcagtttaatgaatttctTGGCGT----CGGTAGCCGAGTGGTTAAGGTGCAGGACTCATGAC---------------
--------------TGAAAGGTTGTGGGTTCGAACCCTGG----------------------CCTTGGGAAAGACACTTTT
-CATGTATTTCCTTACTTCACCCAAGTGT-AAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCAGAATG------
---TGAGTGTCTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTCTGGAATGCTTTAAGGTCTGCT-GCGGTAATAATT
-GT-AAAAGCGCTTTGAGAAATGCATTGC--AATTT--AAAAGCGCTATAT-AAAAACTTGCAATTattattattattatt
-gatacctcataaatttaatttgggtcgtagctgttatgcttattatattttgataaaactaatttcattaatttgtttca
-aaacgtcaacacacattgttgtatc-
+>NC_088857.1:19488846-19489338(-) [grey]
+-----------------------------------------------------atatcttggatacaggataaaccattt
+ctattcttgtttacagcgggGGTCAT----TTTTTCTACGGGGGTCATTTTTCTTCATTTTAAAC--------------A
+TGAAGA-------TTGTGGGTTGTGGGTTCGAATCCTGGCCGCGGTAAGTCGACGTTGTGTCCTTGGGAAAGACACTTTA
+CATGTATTTCCTCACTCCACCCAAGTGTAAAAATGGGTACCTGGCTATAGACAGTGAAAGATATTGTCGGAATG------
+--TGAGTGTTTGAGC-GCCTTAACGGCTGCCGCACTGAGAAGGCTCTGGAATGCTTTAAGGTCTGCT-GGGGTAATAATT
+GT--AAAGCGCTTTGAGAAATGGTTCGCCAATTTT--AAAAGCGCTATAT-AAAAACTTGCAATTattaattattattat
+taaaatttgggcgacttactgattcagtcctgaccgaggaagtgcatgatgcacttgttttcttaaaaatcaggtgaatg
+gctgactgggccttgaaaagggtag-
 >NC_088862.1:1732063-1732598(+)
 tccaccttgtgttcggtatcaacacaagacttgctattaccatctaccaataaccattctcatcatggaatacaattttc
 actggaacagtgtcaacatgTGGCGT----CGGTAGGCGAGTGGTTAAAGTGCATGACTCATGAC---------------
