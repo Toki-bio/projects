@@ -1,0 +1,1 @@
+Hydrophis_major random110 n=19997 (N-windows dropped 3) strong=0.025 strong_or_weak=0.053 PAS_any=0.098

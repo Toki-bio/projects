@@ -1,0 +1,1 @@
+Crotalus_horridus random110 n=19984 (N-windows dropped 16) strong=0.024 strong_or_weak=0.054 PAS_any=0.101

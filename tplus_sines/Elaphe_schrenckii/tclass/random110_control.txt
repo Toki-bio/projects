@@ -1,0 +1,1 @@
+Elaphe_schrenckii random110 n=19998 (N-windows dropped 2) strong=0.023 strong_or_weak=0.053 PAS_any=0.100
