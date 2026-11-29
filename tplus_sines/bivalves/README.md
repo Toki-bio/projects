@@ -31,19 +31,21 @@ Structure only: invertebrate polyadenylation signals may differ from AATAAA.
 | Mvir_SINE-3_Unknown | 4 | 0 | 0 | 0.000 | 0.000 |
 | SINE_Mcoruscus_cons_4_DF003575735 | 2 | 1 | 0 | 0.500 | 0.000 |
 
-T+ controls (C:/work/tplus_sines/scripts/tclass_swap.sh): the copy's last 60 nt joined to the 3' flank of a random copy of another family, or to a random
-50-nt genome window, 3 replicates each. Called T+ only when the observed share is clearly above both controls (>= 1.5 x the highest replicate and
-at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run position: body (1-60) / span / flank (61-110).
+Where the deciding AATAAA and T run lie (sh/s28_pos.sh; full 110-nt windows; body = last 60 nt of the copy, flank = the 50 nt after it,
+span = across the copy end). Flank-swap controls (tclass_swap.sh, `mcor_tplus_controls.tsv`) only test whether the T run comes from the flank;
+when signal and T run lie in the body, swapping flanks cannot change the call. Rule (coordinator, 2026-11-29): structurally T+ when the AATAAA lies
+in the body in >= 80 % of the T+ windows, the T run starts in the body (body or span) in >= 50 %, and the T+ share is above every other family of the
+genome with >= 50 windows.
 
-| subfamily | full windows | obs strong | other-family flank strong | random genome strong | obs strong+weak | other-family flank s+w | random genome s+w | T run body/span/flank | call |
-|---|---|---|---|---|---|---|---|---|---|
-| BivaV-SINE1_MyCa_full | 10443 | 0.044 | 0.048/0.048/0.045 | 0.049/0.048/0.051 | 0.099 | 0.105/0.106/0.104 | 0.102/0.102/0.100 | 69/15/950 | not above controls |
-| Mcor_SINE-1_Unknown | 5734 | 0.035 | 0.025/0.027/0.030 | 0.027/0.027/0.023 | 0.076 | 0.062/0.061/0.062 | 0.060/0.055/0.049 | 15/3/417 | not above controls |
-| Mcal_SINE-15_Meta | 3246 | 0.016 | 0.022/0.024/0.023 | 0.019/0.022/0.020 | 0.039 | 0.054/0.051/0.052 | 0.038/0.046/0.043 | 15/2/110 | not above controls |
-| SINE_Mcoruscus_cons_22_DF003575738 | 111 | 0.000 | 0.009/0.036/0.045 | 0.009/0.027/0.018 | 0.009 | 0.027/0.063/0.081 | 0.027/0.054/0.045 | 0/0/1 | not above controls |
-| Mcor_SINE-4_Deu | 77 | 0.169 | 0.130/0.234/0.208 | 0.182/0.182/0.234 | 0.753 | 0.740/0.740/0.740 | 0.727/0.766/0.740 | 42/0/16 | not above controls |
-| Mvir_SINE-3_Unknown | 4 | 0.000 | 0.000/0.000/0.000 | 0.000/0.000/0.000 | 0.000 | 0.000/0.000/0.000 | 0.000/0.000/0.000 | 0/0/0 | not above controls |
-| SINE_Mcoruscus_cons_4_DF003575735 | 2 | 0.500 | 0.500/0.500/0.500 | 0.500/0.500/0.500 | 0.500 | 0.500/1.000/0.500 | 0.500/0.500/0.500 | 1/0/0 | not above controls |
+| subfamily | windows | T+ share | strong: n, T run body/span/flank, AATAAA body/span/flank | weak: n, T run b/s/f, AATAAA b/s/f | call |
+|---|---|---|---|---|---|
+| Mcor_SINE-4_Deu | 77 | 0.753 | 13, 0/0/13, 12/0/1 | 45, 42/0/3, 45/0/0 | structurally T+ |
+| SINE_Mcoruscus_cons_4_DF003575735 | 2 | 0.500 | 1, 1/0/0, 1/0/0 | 0, 0/0/0, 0/0/0 | too few windows |
+| BivaV-SINE1_MyCa_full | 10443 | 0.099 | 462, 13/6/443, 260/53/149 | 572, 56/9/507, 309/64/199 | no |
+| Mcor_SINE-1_Unknown | 5734 | 0.076 | 203, 1/3/199, 59/27/117 | 232, 14/0/218, 60/29/143 | no |
+| Mcal_SINE-15_Meta | 3246 | 0.039 | 52, 3/2/47, 8/4/40 | 75, 12/0/63, 20/5/50 | no |
+| SINE_Mcoruscus_cons_22_DF003575738 | 111 | 0.009 | 0, 0/0/0, 0/0/0 | 1, 0/0/1, 0/0/1 | no |
+| Mvir_SINE-3_Unknown | 4 | 0.000 | 0, 0/0/0, 0/0/0 | 0, 0/0/0, 0/0/0 | too few windows |
 
 ## *Magallana gigas*
 
@@ -63,16 +65,18 @@ at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run positi
 | Cgig_SINE-10_CORE | 29 | 2 | 4 | 0.207 | 0.138 |
 | BivaMD-SINE1_CrVi_full | 0 | 0 | 0 | NA | NA |
 
-T+ controls (C:/work/tplus_sines/scripts/tclass_swap.sh): the copy's last 60 nt joined to the 3' flank of a random copy of another family, or to a random
-50-nt genome window, 3 replicates each. Called T+ only when the observed share is clearly above both controls (>= 1.5 x the highest replicate and
-at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run position: body (1-60) / span / flank (61-110).
+Where the deciding AATAAA and T run lie (sh/s28_pos.sh; full 110-nt windows; body = last 60 nt of the copy, flank = the 50 nt after it,
+span = across the copy end). Flank-swap controls (tclass_swap.sh, `mgig_tplus_controls.tsv`) only test whether the T run comes from the flank;
+when signal and T run lie in the body, swapping flanks cannot change the call. Rule (coordinator, 2026-11-29): structurally T+ when the AATAAA lies
+in the body in >= 80 % of the T+ windows, the T run starts in the body (body or span) in >= 50 %, and the T+ share is above every other family of the
+genome with >= 50 windows.
 
-| subfamily | full windows | obs strong | other-family flank strong | random genome strong | obs strong+weak | other-family flank s+w | random genome s+w | T run body/span/flank | call |
-|---|---|---|---|---|---|---|---|---|---|
-| BivaV-SINE2_CrGi_full | 350 | 0.497 | 0.363/0.406/0.391 | 0.389/0.383/0.380 | 0.700 | 0.674/0.703/0.691 | 0.666/0.680/0.683 | 76/70/99 | not above controls |
-| Cgig_SINE-4_CORE | 233 | 0.017 | 0.056/0.069/0.052 | 0.017/0.034/0.026 | 0.026 | 0.082/0.103/0.086 | 0.034/0.060/0.043 | 0/0/6 | not above controls |
-| SINE_Cgigas_cons_6_DF003576420 | 38 | 0.053 | 0.026/0.053/0.026 | 0.000/0.000/0.026 | 0.053 | 0.053/0.105/0.079 | 0.026/0.000/0.053 | 0/0/2 | not above controls |
-| Cgig_SINE-10_CORE | 29 | 0.069 | 0.103/0.034/0.034 | 0.034/0.034/0.069 | 0.207 | 0.172/0.103/0.034 | 0.103/0.069/0.069 | 0/0/6 | not above controls |
+| subfamily | windows | T+ share | strong: n, T run body/span/flank, AATAAA body/span/flank | weak: n, T run b/s/f, AATAAA b/s/f | call |
+|---|---|---|---|---|---|
+| BivaV-SINE2_CrGi_full | 350 | 0.700 | 174, 40/69/65, 168/1/5 | 71, 36/1/34, 69/0/2 | structurally T+ |
+| Cgig_SINE-10_CORE | 29 | 0.207 | 2, 0/0/2, 0/0/2 | 4, 0/0/4, 1/0/3 | too few windows |
+| SINE_Cgigas_cons_6_DF003576420 | 38 | 0.053 | 2, 0/0/2, 0/0/2 | 0, 0/0/0, 0/0/0 | too few windows |
+| Cgig_SINE-4_CORE | 233 | 0.026 | 4, 0/0/4, 1/0/3 | 2, 0/0/2, 1/0/1 | no |
 
 ## *Pinctada fucata*
 
@@ -90,16 +94,18 @@ at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run positi
 | Pfuc_SINE-1_CORE_DF003586490 | 489 | 14 | 7 | 0.043 | 0.016 |
 | Pfuc_SINE-2_MD | 79 | 0 | 0 | 0.000 | 0.025 |
 
-T+ controls (C:/work/tplus_sines/scripts/tclass_swap.sh): the copy's last 60 nt joined to the 3' flank of a random copy of another family, or to a random
-50-nt genome window, 3 replicates each. Called T+ only when the observed share is clearly above both controls (>= 1.5 x the highest replicate and
-at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run position: body (1-60) / span / flank (61-110).
+Where the deciding AATAAA and T run lie (sh/s28_pos.sh; full 110-nt windows; body = last 60 nt of the copy, flank = the 50 nt after it,
+span = across the copy end). Flank-swap controls (tclass_swap.sh, `pfuc_tplus_controls.tsv`) only test whether the T run comes from the flank;
+when signal and T run lie in the body, swapping flanks cannot change the call. Rule (coordinator, 2026-11-29): structurally T+ when the AATAAA lies
+in the body in >= 80 % of the T+ windows, the T run starts in the body (body or span) in >= 50 %, and the T+ share is above every other family of the
+genome with >= 50 windows.
 
-| subfamily | full windows | obs strong | other-family flank strong | random genome strong | obs strong+weak | other-family flank s+w | random genome s+w | T run body/span/flank | call |
-|---|---|---|---|---|---|---|---|---|---|
-| Pfuc_SINE-3_Unknown | 1197 | 0.051 | 0.029/0.038/0.033 | 0.022/0.020/0.022 | 0.104 | 0.066/0.077/0.073 | 0.054/0.053/0.055 | 26/3/95 | not above controls |
-| BivaV-SINE2_Pfu_full | 994 | 0.505 | 0.358/0.374/0.348 | 0.311/0.295/0.308 | 0.783 | 0.787/0.786/0.776 | 0.760/0.754/0.775 | 297/292/189 | not above controls |
-| Pfuc_SINE-1_CORE_DF003586490 | 489 | 0.029 | 0.035/0.043/0.043 | 0.014/0.018/0.014 | 0.043 | 0.065/0.090/0.065 | 0.029/0.031/0.033 | 5/2/14 | not above controls |
-| Pfuc_SINE-2_MD | 79 | 0.000 | 0.013/0.038/0.013 | 0.000/0.013/0.000 | 0.000 | 0.076/0.063/0.051 | 0.013/0.025/0.013 | 0/0/0 | not above controls |
+| subfamily | windows | T+ share | strong: n, T run body/span/flank, AATAAA body/span/flank | weak: n, T run b/s/f, AATAAA b/s/f | call |
+|---|---|---|---|---|---|
+| BivaV-SINE2_Pfu_full | 994 | 0.783 | 502, 58/279/165, 492/2/8 | 276, 239/13/24, 268/1/7 | structurally T+ |
+| Pfuc_SINE-3_Unknown | 1197 | 0.104 | 61, 7/3/51, 10/8/43 | 63, 19/0/44, 19/9/35 | no |
+| Pfuc_SINE-1_CORE_DF003586490 | 489 | 0.043 | 14, 4/2/8, 8/0/6 | 7, 1/0/6, 1/0/6 | no |
+| Pfuc_SINE-2_MD | 79 | 0.000 | 0, 0/0/0, 0/0/0 | 0, 0/0/0, 0/0/0 | no |
 
 ## *Mizuhopecten yessoensis*
 
@@ -117,14 +123,16 @@ at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run positi
 | Myes_SINE-2_V | 4758 | 106 | 153 | 0.054 | 0.029 |
 | Myes_SINE-9_Unknown | 1612 | 11 | 26 | 0.023 | 0.063 |
 
-T+ controls (C:/work/tplus_sines/scripts/tclass_swap.sh): the copy's last 60 nt joined to the 3' flank of a random copy of another family, or to a random
-50-nt genome window, 3 replicates each. Called T+ only when the observed share is clearly above both controls (>= 1.5 x the highest replicate and
-at least 0.05 higher), for T+strong or for strong-or-weak. Deciding T run position: body (1-60) / span / flank (61-110).
+Where the deciding AATAAA and T run lie (sh/s28_pos.sh; full 110-nt windows; body = last 60 nt of the copy, flank = the 50 nt after it,
+span = across the copy end). Flank-swap controls (tclass_swap.sh, `myes_tplus_controls.tsv`) only test whether the T run comes from the flank;
+when signal and T run lie in the body, swapping flanks cannot change the call. Rule (coordinator, 2026-11-29): structurally T+ when the AATAAA lies
+in the body in >= 80 % of the T+ windows, the T run starts in the body (body or span) in >= 50 %, and the T+ share is above every other family of the
+genome with >= 50 windows.
 
-| subfamily | full windows | obs strong | other-family flank strong | random genome strong | obs strong+weak | other-family flank s+w | random genome s+w | T run body/span/flank | call |
-|---|---|---|---|---|---|---|---|---|---|
-| BivaV-SINE2_MiYe_full | 5094 | 0.252 | 0.215/0.207/0.220 | 0.194/0.193/0.191 | 0.565 | 0.569/0.561/0.566 | 0.551/0.552/0.552 | 1668/349/863 | not above controls |
-| Myes_SINE-1_CORE | 5030 | 0.014 | 0.020/0.021/0.020 | 0.013/0.017/0.016 | 0.035 | 0.052/0.057/0.057 | 0.041/0.038/0.037 | 21/8/149 | not above controls |
-| Myes_SINE-2_V | 4758 | 0.022 | 0.025/0.024/0.025 | 0.018/0.022/0.020 | 0.054 | 0.056/0.056/0.057 | 0.045/0.051/0.046 | 7/0/252 | not above controls |
-| Myes_SINE-9_Unknown | 1612 | 0.007 | 0.014/0.012/0.017 | 0.009/0.008/0.009 | 0.023 | 0.032/0.027/0.032 | 0.022/0.020/0.023 | 1/0/36 | not above controls |
+| subfamily | windows | T+ share | strong: n, T run body/span/flank, AATAAA body/span/flank | weak: n, T run b/s/f, AATAAA b/s/f | call |
+|---|---|---|---|---|---|
+| BivaV-SINE2_MiYe_full | 5094 | 0.565 | 1285, 302/337/646, 1242/5/38 | 1595, 1366/12/217, 1545/11/39 | structurally T+ |
+| Myes_SINE-2_V | 4758 | 0.054 | 106, 1/0/105, 50/15/41 | 153, 6/0/147, 74/16/63 | no |
+| Myes_SINE-1_CORE | 5030 | 0.035 | 72, 4/6/62, 27/4/41 | 106, 17/2/87, 48/7/51 | no |
+| Myes_SINE-9_Unknown | 1612 | 0.023 | 11, 0/0/11, 1/0/10 | 26, 1/0/25, 3/1/22 | no |
 

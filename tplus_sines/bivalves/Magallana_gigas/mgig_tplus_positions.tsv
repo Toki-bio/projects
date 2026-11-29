@@ -1,0 +1,9 @@
+code	subfamily	full_windows	class	n	share	Trun_body/span/flank	AATAAA_body/span/flank
+mgig	BivaV-SINE2_CrGi_full	350	strong	174	0.497	40/69/65	168/1/5
+mgig	BivaV-SINE2_CrGi_full	350	weak	71	0.203	36/1/34	69/0/2
+mgig	Cgig_SINE-4_CORE	233	strong	4	0.017	0/0/4	1/0/3
+mgig	Cgig_SINE-4_CORE	233	weak	2	0.009	0/0/2	1/0/1
+mgig	SINE_Cgigas_cons_6_DF003576420	38	strong	2	0.053	0/0/2	0/0/2
+mgig	SINE_Cgigas_cons_6_DF003576420	38	weak	0	0.000	0/0/0	0/0/0
+mgig	Cgig_SINE-10_CORE	29	strong	2	0.069	0/0/2	0/0/2
+mgig	Cgig_SINE-10_CORE	29	weak	4	0.138	0/0/4	1/0/3
