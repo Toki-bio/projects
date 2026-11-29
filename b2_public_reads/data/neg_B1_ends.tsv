@@ -1,0 +1,5 @@
+run	sample	b2_reads	anchor	anchored_reads	peak_d	reads_at_peak	at_start	at_start_polyA	at_start_polyA_term	readstart	readstart_polyA
+SRR16904342	Mouse Brain Fractionation Nuclei Rep 1	4519	SMART	234	3	74	90	25	4	15	2
+SRR16904343	Mouse Brain Fractionation Nuclei Rep 2	3713	SMART	96	3	15	23	6	2	6	0
+SRR16904344	Mouse Brain Fractionation Cyto Rep 1	2178	SMART	61	3	2	5	3	0	9	1
+SRR16904345	Mouse Brain Fractionation Cyto Rep 2	5410	SMART	141	3	4	13	7	2	15	2

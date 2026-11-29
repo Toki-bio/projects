@@ -209,6 +209,39 @@ H.append(f"""<section class="prose"><h2>Other SINE families with a polyadenylati
 <p>The same screen and whole-molecule test, with SINEBase consensuses (sines.eimb.ru): CAN (carnivores), VES (bats), DIP (jerboas), Rhin-1 (horseshoe bats), TUB (tree shrew), C (lagomorphs), ERE-A (horse), CHRS-1 (ruminants). One run per public long-read study found by a records search; eight Darwin Tree of Life "transcriptomic" runs with mean read length 9-15 kb looked genomic and were left out, and no long-read RNA of moles (TAL) was found. Columns as in the B2 table. The SINEBase consensuses of several families end in their own A-rich tail, so for these families "with A-tail" may include the copy's genomic tail; the 5' result does not depend on it. From <code>data/othersine_summary.tsv</code>.</p>
 <div class="tw"><table><thead><tr><th>SINE</th><th>Run</th><th>Sample</th><th>Reads</th><th>SINE reads</th><th>5' oligo</th><th>Peak d</th><th>At 5' end</th><th>…with A-tail</th><th>SINE starts read</th><th>…with A-tail</th><th>View</th><th>Note</th></tr></thead><tbody>{''.join(orow)}</tbody></table></div></section>""")
 
+# ---- negative control and per-molecule proof ----
+ends_b2 = {r["run"]: r for r in rows_tsv("ends_summary.tsv")}
+scr_b2 = {r["run"]: r for r in rows_tsv("screen_summary.tsv")}
+negrows = []
+for rn, lab in FRAC:
+    cells = [f"<td>{rn}</td><td>{lab}</td>"]
+    for fam, es, ss in (("B2", ends_b2, scr_b2), ("B1", {r['run']: r for r in rows_tsv('neg_B1_ends.tsv')}, {r['run']: r for r in rows_tsv('neg_B1_screen.tsv')}),
+                        ("B4", {r['run']: r for r in rows_tsv('neg_B4_ends.tsv')}, {r['run']: r for r in rows_tsv('neg_B4_screen.tsv')})):
+        e, s = es[rn], ss[rn]
+        share = 100 * int(e["at_start"]) / max(1, int(s["b2_reads"]))
+        cells.append(f"<td>{int(s['b2_reads']):,}</td><td>{int(e['at_start']):,} ({share:.0f} %)</td>")
+    negrows.append("<tr>" + "".join(cells) + "</tr>")
+pf = open(os.path.join(d, "data", "proof_summary.txt"), encoding="utf-8").read().splitlines()
+strict = {(l.split("\t")[0], l.split("\t")[1]): (int(l.split("\t")[3]), int(l.split("\t")[5])) for l in pf if "strict_added_molecules" in l}
+t3 = {}
+for l in pf:
+    m = re.match(r"(\S+)\t(\S+)\tmolecules (\d+)\tunique_body_mapped (\d+)\tadded (\d+)\treadthrough (\d+)\tnot_longer (\d+)\tgenomic_open (\d+)\tgenomic_Arun_median (\S+)\tread_tail_median (\S+)\tadded_with_shorter_T_run (\d+)", l)
+    if m: t3[(m.group(1), m.group(2))] = m.groups()
+PLAB = {("B2", "SRR16904342"): "mouse brain nuclei 1", ("B2", "SRR16904343"): "mouse brain nuclei 2", ("CAN", "ERR14857342"): "dog CFA-MM1 cells",
+        ("VES", "SRR37547736"): "Artibeus", ("B1", "SRR16904342"): "mouse brain nuclei 1 (T- control)", ("B1", "SRR16904343"): "mouse brain nuclei 2 (T- control)"}
+prr = []
+for k in PLAB:
+    g = t3[k]; s = strict[k]
+    pfa = f"proof/{k[0]}_{k[1]}_proof.fa"
+    prr.append(f"<tr><td>{k[0]}</td><td>{esc(PLAB[k])}</td><td>{int(g[2]):,}</td><td>{int(g[3]):,}</td><td>{int(g[4]):,}</td><td>{int(g[5]):,}</td><td>{g[8]}</td><td>{int(g[10]):,}</td>"
+               f"<td><b>{s[0]:,}</b> ({s[1]:,})</td><td><a href=\"{esc(va(pfa, k[0] + ' ' + k[1] + ' genome copy vs read'))}\">genome vs read</a></td></tr>")
+H.append(f"""<section class="answer prose"><h2>Negative control and per-molecule proof</h2>
+<p><b>Negative control.</b> B1 and B4 are mouse SINEs without the polyadenylation signal and terminator of B2 (T-, by sequence; no experiment has shown them unpolyadenylated). In the same FLAM-seq brain runs their sequence is common inside other RNAs, but whole molecules that start at the SINE's position 1 are rare:</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Fraction</th><th>B2 reads</th><th>B2 at 5' end (share)</th><th>B1 reads</th><th>B1 at 5' end</th><th>B4 reads</th><th>B4 at 5' end</th></tr></thead><tbody>{''.join(negrows)}</tbody></table></div>
+<p><b>Per-molecule proof</b> (the owner's rule): a molecule counts only if its SINE body matches one genome copy uniquely (MAPQ ≥ 20 and second-best score ≤ 90 % of the best) and identically (PacBio: no mismatch; nanopore: ≤ 5 % differences for read errors), and that copy's genome lacks the long A-tail: the read's A-tail is at least 15 nt longer than the A-run after the copy, the genomic run ends within the 100 nt read, and the read does not continue into the copy's own flank after its A-tail (read-through, ≥ 80 % identity over 20 nt). "Shorter T-run" = the read's longest T run at the SINE end is shorter than the genome's, i.e. the RNA ends inside the terminator, as in the 2025 paper's pol III category. The evidence alignments show, for up to 12 copies, the genome copy (body + 100 nt after) directly above a read from it. From <code>data/proof_summary.txt</code> (scripts 27_tail_origin_v3, 28_strict_proof).</p>
+<div class="tw"><table><thead><tr><th>SINE</th><th>Sample</th><th>Whole molecules</th><th>Placed uniquely</th><th>Tail added</th><th>Read-through</th><th>Genomic A-run median</th><th>Added with shorter T-run</th><th>Proven molecules (copies)</th><th>Evidence</th></tr></thead><tbody>{''.join(prr)}</tbody></table></div>
+<p>For CAN and VES the tail lengths are capped by the oligo(dT) primer of nanopore cDNA, and CAN copies can be T+ or T- individually (the lab's CAN paper, as summarised in the project's manuscript_logic.md; not checked here); these copies have not yet been classified one by one. The mapping method was first checked on B2: it finds the same genome copies as the B2 copy library (identical genomic A-run length for 2,063 of 2,071 molecules placed by both).</p></section>""")
+
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
 <p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
 <figure><div class="scroll"><svg viewBox="0 0 980 92" role="img" aria-label="Read structure: template-switch oligo, B2, terminator, poly(A), G/I tail, barcode, primer">

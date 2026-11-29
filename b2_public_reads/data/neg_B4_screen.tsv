@@ -1,0 +1,5 @@
+run	sample	reads	sentinels_ok	shuf_max_bits	b2_reads	b2_per_10k	sense	antisense	b2_sized	b2_sized_sense_from_pos1to5	b2_in_longer
+SRR16904342	Mouse Brain Fractionation Nuclei Rep 1	139605	yes	36.6	511	36.6	236	275	0	0	511
+SRR16904343	Mouse Brain Fractionation Nuclei Rep 2	100501	yes	37.3	260	25.9	142	118	0	0	260
+SRR16904344	Mouse Brain Fractionation Cyto Rep 1	76411	yes	37.0	665	87.0	307	358	0	0	665
+SRR16904345	Mouse Brain Fractionation Cyto Rep 2	153535	yes	37.6	1723	112.2	887	836	0	0	1723
