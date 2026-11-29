@@ -5,7 +5,7 @@ caggcctctgcagggggtttttctccgggtactccggtttcctcctgctccttggacc--
 --------------ccctcacgccaacatctga-gccaacgtgagacattaatataagtt
 gt-------gtaacttgtttgttaaac---------------------------------
 -------------------gttgtaaaa--taaataaagtttaaa---------------
------------
+----------t
 >Pfuc_SINE-1_CORE
 --agtgctggtagcgtagtggttagcgcgg--------tggactacgaatccataggtcg
 tgggttcgaatctcaccgtcgccgatca-------ttgcaaaccattgtaaccttgggca
@@ -20,8 +20,8 @@ tgcgactgaccagcatcgaatccgacgagcgccaggtggagggaa----gattaccaact
 tagagcctcgccaggtgttgtgggctaacaccttgtatatagccaagtaaccccagccta
 gtctttcggaagggactataaacgggggtcccgtgtctcggataggcgtaggcacgtaaa
 agaaccctcactgcttcgggtgggtcc-gttgcataggtcaaaattccaacatacagctt
-acgtcttcggacggtacgcctagtagag-----gcggaatctataa--------------
---------ctg
+acgtcttcggacggtacgcctagtagag-----gcggaatctata---------------
+-------actg
 >Pfuc_SINE-3_Unknown
 gtcggcgccgtggtctagtggataaggcgt--------cgggccagtgaccgaaaggttg
 ctggttcgagcctcactaggaccacggg--------------------------------

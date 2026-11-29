@@ -1,7 +1,6 @@
 subfamily	loci_verdict_rows	SINE_loci_unique_flanks	grey	windows	AATAAA_T+strong	AATAAA_T+weak	AATAAA_T+any_share	AATAAA_T-rudimentary	AATAAA_PAS_noterm	noPAS_ATTAAA	noPAS	ATTAAA_T+strong	ATTAAA_T+weak	ATTAAA_T+any_share
 BivaMD-SINE1_CrVi_full	4	0	2	0	0	0	NA	0	0	0	0	0	0	NA
-BivaV-SINE2_CrGi_full	527	301	99	301	148	59	0.688	2	27	11	54	9	10	0.063
+BivaV-SINE2_CrGi_full	615	350	117	350	174	71	0.700	2	32	14	57	11	12	0.066
 Cgig_SINE-10_CORE	41	29	7	29	2	4	0.207	0	3	2	18	1	3	0.138
-Cgig_SINE-1_V	92	45	17	45	23	11	0.756	0	6	1	4	2	2	0.089
 Cgig_SINE-4_CORE	416	233	24	233	4	2	0.026	2	10	18	197	4	8	0.052
 Cgig_SINE-6_CORE	56	38	6	38	2	0	0.053	0	2	3	31	1	0	0.026
