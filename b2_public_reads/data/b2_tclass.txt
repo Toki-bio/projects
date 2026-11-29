@@ -1,0 +1,24 @@
+== B2 T class: genome (owner's sear2k library) and DISTINCT copies making whole molecules in FLAM-seq brain nuclei (2 runs)
+genome	noPAS	89946	0.363
+genome	noPAS_ATTAAA	12243	0.049
+genome	PAS_noterm	31191	0.126
+genome	T-rudimentary	16216	0.065
+genome	T+strong	47037	0.190
+genome	T+weak	51167	0.206
+placed_not_added	noPAS	14	0.026
+placed_not_added	noPAS_ATTAAA	5	0.009
+placed_not_added	PAS_noterm	57	0.107
+placed_not_added	T-rudimentary	48	0.090
+placed_not_added	T+strong	241	0.451
+placed_not_added	T+weak	169	0.316
+proven_added	noPAS	38	0.019
+proven_added	noPAS_ATTAAA	16	0.008
+proven_added	PAS_noterm	55	0.028
+proven_added	T-rudimentary	92	0.047
+proven_added	T+strong	1172	0.600
+proven_added	T+weak	580	0.297
+== molecules per group, and molecules with an overlapping library copy
+    776 placed_not_added
+   3281 proven_added
+    771 placed_not_added
+   3281 proven_added

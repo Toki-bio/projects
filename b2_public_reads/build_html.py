@@ -246,6 +246,24 @@ H.append(f"""<section class="answer prose"><h2>Negative control and per-molecule
 <div class="tw"><table><thead><tr><th>SINE</th><th>Sample</th><th>Whole molecules</th><th>Placed uniquely</th><th>Tail added</th><th>Read-through</th><th>Genomic A-run median</th><th>Added with shorter T-run</th><th>Proven molecules (copies)</th><th>Evidence</th></tr></thead><tbody>{''.join(prr)}</tbody></table></div>
 <p>For the nanopore runs (CAN, VES) "Proven molecules" also requires a read A-run ≥ 35 nt (next section: the oligo(dT) primer alone gives 15-24 nt); the other columns are before that rule. Tail lengths on nanopore cDNA are capped by the primer, and CAN copies can be T+ or T- individually (the lab's CAN paper, as summarised in the project's manuscript_logic.md; not checked here); these copies have not yet been classified one by one. The mapping method was first checked on B2: it finds the same genome copies as the B2 copy library (identical genomic A-run length for 2,063 of 2,071 molecules placed by both).</p></section>""")
 
+# ---- B2 T+/T- copies: proven polyadenylated vs read-through (FLAM-seq) ----
+CLS = ["T+strong", "T+weak", "T-rudimentary", "PAS_noterm", "noPAS", "noPAS_ATTAAA"]
+bt = [l.split("\t") for l in open(os.path.join(d, "data", "b2_tclass.txt"), encoding="utf-8").read().splitlines() if l.count("\t") == 3]
+btm = {(g, c): (int(n), float(s)) for g, c, n, s in bt}
+BGRP = [("genome", "all copies of the owner's sear2k B2A library (GRCm38)"), ("proven_added", "proven polyadenylated (FLAM-seq nuclei, 2 runs)"),
+        ("placed_not_added", "placed uniquely, no added tail (read-through or genomic-length tail)")]
+btr = []
+for g, lab in BGRP:
+    tot = sum(btm.get((g, c), (0, 0))[0] for c in CLS)
+    btr.append(f"<tr><td>{esc(lab)}</td><td>{tot:,}</td>" + "".join(f"<td>{100*btm.get((g, c), (0, 0))[1]:.0f} %</td>" for c in CLS) + "</tr>")
+bf = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "b2_tclass_fisher.tsv"), encoding="utf-8")][1:]
+bfr = "".join(f"<tr><td>{esc(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>" for r in bf)
+H.append(f"""<section class="answer prose"><h2>B2 copies with and without a terminator: polyadenylated vs read-through</h2>
+<p>The within-family control. Each B2 copy is classed from its own genomic sequence by the same rule as below for CAN (any AATAAA followed within 40 nt by ≥ 4 T = T+strong, by TCTTT/TTT = T+weak, by TCTT = rudimentary, by none = AATAAA without terminator; window = last 60 nt of the copy + 50-nt flank). In FLAM-seq the whole tail is read, so copies whose molecules read through the terminator or carry only a genomic-length A-run are a true no-added-tail group. Distinct copies, both nuclear runs. From <code>data/b2_tclass.txt</code> (script 33_b2_tclass.sh).</p>
+<div class="tw"><table><thead><tr><th>Copies</th><th>n</th><th>T+ strong</th><th>T+ weak</th><th>Rudimentary TCTT</th><th>AATAAA, no terminator</th><th>No AATAAA</th><th>Only ATTAAA</th></tr></thead><tbody>{''.join(btr)}</tbody></table></div>
+<div class="tw narrow"><table><thead><tr><th>Class</th><th>Proven polyadenylated</th><th>No added tail</th><th>Fisher p</th></tr></thead><tbody>{bfr}</tbody></table></div>
+<p>Transcribed copies are T+-rich in both groups, but those whose molecules carry an added tail have the terminator more often, and copies with AATAAA but no terminator are about four times more frequent among those that read through. This is the logic of the lab's papers: the polyadenylation signal works only after pol III has stopped at a terminator.</p></section>""")
+
 # ---- CAN T+/T- copies and the nanopore primer rule ----
 o35 = [l.split("\t") for l in open(os.path.join(d, "data", "strict_ont35_summary.tsv"), encoding="utf-8").read().splitlines() if l.strip()]
 tc = [l.split("\t") for l in open(os.path.join(d, "data", "can_tclass_v2.txt"), encoding="utf-8").read().splitlines() if l.count("\t") == 3]
