@@ -1,0 +1,15 @@
+reads 6165602 reads_with_adapter 6134566
+molecules KO_PN3_1 4751850 no_tail 2822788 B2_candidates 26658
+molecules KO_PN3_2 4350473 no_tail 2529108 B2_candidates 18263
+molecules unassigned 8541344 no_tail 3539231 B2_candidates 28619
+molecules WT_PN3_1 1674724 no_tail 955739 B2_candidates 6080
+molecules WT_PN3_2 1773021 no_tail 1386556 B2_candidates 5062
+molecules L2C_1 2305966 no_tail 1176087 B2_candidates 16546
+molecules L2C_2 3526385 no_tail 1624433 B2_candidates 97329
+tailed_molecules KO_PN3_1 880375 median_tail_bin 30
+tailed_molecules KO_PN3_2 881489 median_tail_bin 40
+tailed_molecules WT_PN3_1 372394 median_tail_bin 65
+tailed_molecules unassigned 4958745 median_tail_bin 135
+tailed_molecules WT_PN3_2 243640 median_tail_bin 110
+tailed_molecules L2C_1 999121 median_tail_bin 70
+tailed_molecules L2C_2 1719028 median_tail_bin 60

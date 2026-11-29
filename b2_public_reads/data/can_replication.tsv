@@ -1,0 +1,21 @@
+run	sample	whole_polyA	proven_copies	proven_Can_b1	proven_Tplus	not_added_copies	not_added_Tplus	genome_Tplus
+ERR14857342	Canis lupus familiaris CFA-MM1	1830	77	0.818	0.805	50	0.720	0.589
+ERR14857343	CFA-MM2	2300	118	0.746	0.856	115	0.800	0.589
+ERR14857344	CFA-MM3	963	56	0.911	0.911	50	0.740	0.589
+ERR14857345	CFA-MM4	4813	229	0.834	0.838	190	0.795	0.589
+ERR14857346	CFA-HS1	633	37	0.838	0.784	37	0.703	0.589
+ERR14857347	CFA-HS2	473	22	0.773	0.773	22	0.455	0.589
+ERR14857348	CFA-HS3	6861	179	0.749	0.855	119	0.832	0.589
+ERR14857349	CFA-OS1	417	42	0.905	0.786	55	0.764	0.589
+ERR14857350	HSA-MM1	0	NA	NA	NA	NA	NA	NA
+ERR14857351	HSA-MM2	0	NA	NA	NA	NA	NA	NA
+ERR5884020	Canis lupus familiaris full-length RNA sequencing of dog testis	0	NA	NA	NA	NA	NA	NA
+SRR14437027	Ursus arctos horribilis Model organism or animal sample from Ursus arctos horribilis	0	NA	NA	NA	NA	NA	NA
+SRR14601784	Canis lupus familiaris C3	4	NA	NA	NA	NA	NA	NA
+SRR15858289	Vulpes ferrilata Vulpes ferrilata	0	NA	NA	NA	NA	NA	NA
+SRR24432691	Mustela putorius furo Ferret Splenocyte replicate 2	0	NA	NA	NA	NA	NA	NA
+SRR31429675	Canis lupus familiaris Dog Liver Rep1	0	NA	NA	NA	NA	NA	NA
+SRR33483404	Felis catus catID_22	0	NA	NA	NA	NA	NA	NA
+SRR34488262	Mustela putorius furo Ferret #11	0	NA	NA	NA	NA	NA	NA
+SRR35887908	Canis lupus familiaris frontal cortex preserved in RNAlater	16	NA	NA	NA	NA	NA	NA
+SRR40857349	Canis lupus familiaris Frontal lobe cortex from Alfie	0	NA	NA	NA	NA	NA	NA

@@ -1,0 +1,34 @@
+== whole B2 molecules per sample and 3' class (v2)
+KO_PN3_1	noTail	14	0.001
+KO_PN3_1	noTail_ATtail	9	0.001
+KO_PN3_1	other	9636	0.734
+KO_PN3_1	polyA	3465	0.264
+KO_PN3_2	noTail	2	0.000
+KO_PN3_2	noTail_ATtail	1	0.000
+KO_PN3_2	other	4992	0.896
+KO_PN3_2	polyA	577	0.104
+L2C_1	noTail_ATtail	1	0.000
+L2C_1	other	5989	0.889
+L2C_1	polyA	747	0.111
+L2C_2	noTail	45	0.001
+L2C_2	noTail_ATtail	97	0.001
+L2C_2	other	53545	0.730
+L2C_2	polyA	19668	0.268
+unassigned	noTail	97	0.011
+unassigned	noTail_ATtail	8	0.001
+unassigned	other	4735	0.554
+unassigned	polyA	3712	0.434
+WT_PN3_1	noTail	3	0.002
+WT_PN3_1	other	810	0.673
+WT_PN3_1	polyA	391	0.325
+WT_PN3_2	noTail	9	0.005
+WT_PN3_2	other	624	0.368
+WT_PN3_2	polyA	1062	0.627
+== polyadenylated B2 tail length (n, Q1, median, Q3)
+KO_PN3_1	3465	164	210	259
+KO_PN3_2	577	190	238	297
+L2C_1	747	190	238	292
+L2C_2	19668	141	196	248
+unassigned	3712	184	233	284
+WT_PN3_1	391	222	291	354
+WT_PN3_2	1062	278	346	414

@@ -283,6 +283,38 @@ H.append(f"""<section class="prose"><h2>CAN copies with and without a polyadenyl
 <div class="tw"><table><thead><tr><th>Copies</th><th>n</th><th>T+ strong</th><th>T+ weak</th><th>Rudimentary TCTT</th><th>AATAAA, no terminator</th><th>No AATAAA</th><th>Only ATTAAA</th></tr></thead><tbody>{''.join(tcr)}</tbody></table></div>
 <p>Proven polyadenylated CAN copies are mostly T+ (strong T+ twice as frequent as in the genome), but not only. The within-family comparison is weak here because this library is oligo(dT)-primed: every captured molecule had some A-stretch, so "not proven" mostly means "tail not measurably longer than the primer", not "not polyadenylated". A clean T+/T- test needs a library that does not select poly(A) (like PAIso-seq2), which does not exist for dog.</p></section>""")
 
+# ---- CAN replication over all dog runs of PRJEB88593 (script 37_can_replication_table.sh) ----
+cr = [l.split("\t") for l in open(os.path.join(d, "data", "can_replication.tsv"), encoding="utf-8").read().splitlines()[1:] if l.strip()]
+def pc(x):
+    return "" if x == "NA" else f"{100*float(x):.0f} %"
+def ni(x):
+    return "" if x == "NA" else f"{int(x):,}"
+crr = "".join(f"<tr><td>{esc(r[0])}</td><td>{esc(r[1].replace('Canis lupus familiaris ', ''))}</td><td>{int(r[2]):,}</td><td>{ni(r[3])}</td><td>{pc(r[4])}</td><td>{pc(r[5])}</td><td>{ni(r[6])}</td><td>{pc(r[7])}</td><td>{pc(r[8])}</td></tr>"
+              for r in cr if r[0].startswith("ERR148573"))
+H.append(f"""<section class="answer prose"><h2>CAN: the same result in all eight dog runs, none in human cells</h2>
+<p>All eight dog cell-line runs of PRJEB88593 (nanopore cDNA; CFA = dog, HSA = human cell lines of the same study) went through the same chain: screen, whole molecules, unique placement, added tail with read A-run ≥ 35, subfamily (best of the lab's Can_a1/a2/b1/b2 consensuses) and T class of each copy (rule above). The two human lines are the negative control: CAN does not exist in the human genome. Proven copies of different runs overlap (one genome) and are not pooled. "Genome T+" is the share in 5,000 random CAN copies. From <code>data/can_replication.tsv</code> (scripts 34_can_subfam.sh, 36_can_runs.sbatch, 37_can_replication_table.sh).</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Sample</th><th>Whole molecules with poly(A)</th><th>Proven copies</th><th>Can_b1 among proven</th><th>T+ among proven</th><th>Placed, not added</th><th>T+ among those</th><th>Genome T+</th></tr></thead><tbody>{crr}</tbody></table></div>
+<p>Every dog run has whole polyadenylated CAN molecules, the proven copies are mostly Can_b1 (75-91 %; 51 % of genome copies) and mostly T+ (77-91 % against 59 %). The human lines have none.</p></section>""")
+
+# ---- Pan2 zygote test (PAIso-seq2, GSE308206 / SRR35421559; scripts 41-44) ----
+mc = {}
+for l in open(os.path.join(d, "data", "merged_counts.txt"), encoding="utf-8").read().splitlines():
+    f = l.split()
+    if f and f[0] == "tailed_molecules": mc[f[1]] = int(f[4])
+pv = {}; pt = {}
+sec = 0
+for l in open(os.path.join(d, "data", "b2_summary_v2.txt"), encoding="utf-8").read().splitlines():
+    if l.startswith("=="): sec += 1; continue
+    f = l.split("\t")
+    if sec == 1 and len(f) == 4: pv[(f[0], f[1])] = int(f[2])
+    if sec == 2 and len(f) == 5: pt[f[0]] = f[1:]
+PS = [("WT_PN3_1", "wild type 1"), ("WT_PN3_2", "wild type 2"), ("KO_PN3_1", "Pan2 knockout 1"), ("KO_PN3_2", "Pan2 knockout 2")]
+p2r = "".join(f"<tr><td>{lab}</td><td>{mc[s]}</td><td>{int(pt[s][0]):,}</td><td>{pt[s][2]} ({pt[s][1]}-{pt[s][3]})</td><td>{pv.get((s, 'noTail'), 0)}</td><td>{pv.get((s, 'noTail_ATtail'), 0)}</td></tr>" for s, lab in PS)
+H.append(f"""<section class="prose"><h2>Zygotes without the deadenylase Pan2 (PAIso-seq2)</h2>
+<p>PAIso-seq2 reads whole molecules and keeps RNAs without a poly(A) tail (the sample barcode follows the RNA end directly). Run SRR35421559 (GSE308206) holds mouse zygotes (PN3) of wild type and Pan2 knockout, two each; its late 2-cell samples share one barcode in the authors' sheet and are not used. Whole B2 molecules = B2 from position 1 to its end, then the tail, then the barcode; an (AAAT)n stretch between B2 and the A-run counts as B2 (same rule as for FLAM-seq). From <code>data/merged_counts.txt</code> and <code>data/b2_summary_v2.txt</code> (scripts 41_paiso2_segment.awk, 43_paiso2_b2.sbatch, 44_paiso2_b2_v2.sh).</p>
+<div class="tw narrow"><table><thead><tr><th>Zygotes</th><th>Median tail, all tailed molecules (nt)</th><th>Whole B2 with poly(A)</th><th>B2 tail median (Q1-Q3, nt)</th><th>B2 ending without a tail</th><th>B2 ending in its genomic A/T stretch only</th></tr></thead><tbody>{p2r}</tbody></table></div>
+<p>B2 tails are long in both genotypes and shorter in the knockout to about the same degree as all tails, so no B2-specific Pan2 effect is visible. Whole B2 molecules that end without a tail are almost absent, although this method would capture them. The authors' own per-gene table (GSM9240219_pA_length.xlsx) also puts the knockout lower (gene medians 15/16 vs 13/14 nt over 5,540 genes found in all four samples), so the sample labels are not swapped; why their values are much lower than the molecule medians here is not established.</p></section>""")
+
 H.append("""<section class="prose"><h2>How a FLAM-seq read is built</h2>
 <p>FLAM-seq (Legnini et al. 2019; used by Alles et al. 2023, iScience 26:105878, <a href="https://doi.org/10.1016/j.isci.2022.105878">doi:10.1016/j.isci.2022.105878</a>) selects poly(A) RNA, adds a G/I tail after the poly(A), primes reverse transcription on that tail and switches template at the RNA 5' end. A read therefore holds the whole molecule, read in B2 sense:</p>
 <figure><div class="scroll"><svg viewBox="0 0 980 92" role="img" aria-label="Read structure: template-switch oligo, B2, terminator, poly(A), G/I tail, barcode, primer">
