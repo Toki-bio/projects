@@ -1,4 +1,7 @@
-class	proven_added	placed_not_added	fisher_p
-T+ (strong or weak)	1752/1953	410/534	1.63e-13
-T+ strong	1172/1953	241/534	1.16e-09
-AATAAA without terminator	55/1953	57/534	2.71e-12
+comparison	class	proven_added	other_group	fisher_p
+placed_no_tail	T+	1998/2237 (0.893)	38/53 (0.717)	0.0004
+placed_no_tail	T+strong	1341/2237 (0.599)	23/53 (0.434)	0.023
+placed_no_tail	PAS_noterm	69/2237 (0.031)	7/53 (0.132)	0.0015
+placed_readthrough	T+	1998/2237 (0.893)	61/140 (0.436)	3.3e-36
+placed_readthrough	T+strong	1341/2237 (0.599)	7/140 (0.050)	1.3e-41
+placed_readthrough	PAS_noterm	69/2237 (0.031)	38/140 (0.271)	6.4e-22

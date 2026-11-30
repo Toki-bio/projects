@@ -1,24 +1,39 @@
-== B2 T class: genome (owner's sear2k library) and DISTINCT copies making whole molecules in FLAM-seq brain nuclei (2 runs)
+== B2 T class v2 (groups from 27 v4 + 28 v2): DISTINCT copies per group; genome = owner's sear2k library (as v1)
 genome	noPAS	89946	0.363
 genome	noPAS_ATTAAA	12243	0.049
 genome	PAS_noterm	31191	0.126
 genome	T-rudimentary	16216	0.065
 genome	T+strong	47037	0.190
 genome	T+weak	51167	0.206
-placed_not_added	noPAS	14	0.026
-placed_not_added	noPAS_ATTAAA	5	0.009
-placed_not_added	PAS_noterm	57	0.107
-placed_not_added	T-rudimentary	48	0.090
-placed_not_added	T+strong	241	0.451
-placed_not_added	T+weak	169	0.316
-proven_added	noPAS	38	0.019
-proven_added	noPAS_ATTAAA	16	0.008
-proven_added	PAS_noterm	55	0.028
-proven_added	T-rudimentary	92	0.047
-proven_added	T+strong	1172	0.600
-proven_added	T+weak	580	0.297
-== molecules per group, and molecules with an overlapping library copy
-    776 placed_not_added
-   3281 proven_added
-    771 placed_not_added
-   3281 proven_added
+placed_no_tail	noPAS	1	0.019
+placed_no_tail	noPAS_ATTAAA	2	0.038
+placed_no_tail	PAS_noterm	7	0.132
+placed_no_tail	T-rudimentary	5	0.094
+placed_no_tail	T+strong	23	0.434
+placed_no_tail	T+weak	15	0.283
+placed_readthrough	noPAS	4	0.029
+placed_readthrough	noPAS_ATTAAA	3	0.021
+placed_readthrough	PAS_noterm	38	0.271
+placed_readthrough	T-rudimentary	34	0.243
+placed_readthrough	T+strong	7	0.050
+placed_readthrough	T+weak	54	0.386
+proven_added	noPAS	49	0.022
+proven_added	noPAS_ATTAAA	16	0.007
+proven_added	PAS_noterm	69	0.031
+proven_added	T-rudimentary	105	0.047
+proven_added	T+strong	1341	0.599
+proven_added	T+weak	657	0.294
+== molecules per group (both runs), and with an overlapping library copy
+     80 placed_no_tail
+    164 placed_readthrough
+   3813 proven_added
+     79 placed_no_tail
+    164 placed_readthrough
+   3809 proven_added
+== Fisher two-sided, distinct copies: proven_added vs each placed group
+proven_added_vs_placed_no_tail	T+	1998/2237 (0.893) vs 38/53 (0.717)	p=0.0004
+proven_added_vs_placed_no_tail	T+strong	1341/2237 (0.599) vs 23/53 (0.434)	p=0.023
+proven_added_vs_placed_no_tail	PAS_noterm	69/2237 (0.031) vs 7/53 (0.132)	p=0.0015
+proven_added_vs_placed_readthrough	T+	1998/2237 (0.893) vs 61/140 (0.436)	p=3.3e-36
+proven_added_vs_placed_readthrough	T+strong	1341/2237 (0.599) vs 7/140 (0.050)	p=1.3e-41
+proven_added_vs_placed_readthrough	PAS_noterm	69/2237 (0.031) vs 38/140 (0.271)	p=6.4e-22

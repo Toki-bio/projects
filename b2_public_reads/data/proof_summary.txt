@@ -1,12 +1,12 @@
-B2	SRR16904342	strict_added_molecules	1597	distinct_copies	1078
-B2	SRR16904343	strict_added_molecules	1684	distinct_copies	1091
+B2	SRR16904343	molecules 8066	unique_body_mapped 2531	added 2461	readthrough 54	not_longer 16	genomic_open 0	genomic_Arun_median 16	read_tail_median 321	added_with_shorter_T_run 1112
+B2	SRR16904342	molecules 8933	unique_body_mapped 2755	added 2540	readthrough 140	not_longer 75	genomic_open 0	genomic_Arun_median 16	read_tail_median 274	added_with_shorter_T_run 1139
+B1	SRR16904343	molecules 6	unique_body_mapped 2	added 2	readthrough 0	not_longer 0	genomic_open 0	genomic_Arun_median 20	read_tail_median 286	added_with_shorter_T_run 0
+B1	SRR16904342	molecules 26	unique_body_mapped 11	added 3	readthrough 7	not_longer 1	genomic_open 0	genomic_Arun_median 35	read_tail_median 51	added_with_shorter_T_run 0
+B2	SRR16904343	strict_added_molecules	1970	distinct_copies	1266
+B2	SRR16904342	strict_added_molecules	1843	distinct_copies	1230
+B1	SRR16904343	strict_added_molecules	2	distinct_copies	2
+B1	SRR16904342	strict_added_molecules	2	distinct_copies	2
 CAN	ERR14857342	strict_added_molecules	98	distinct_copies	81
 VES	SRR37547736	strict_added_molecules	16	distinct_copies	13
-B1	SRR16904342	strict_added_molecules	3	distinct_copies	3
-B1	SRR16904343	strict_added_molecules	2	distinct_copies	2
 VES	SRR37547736	molecules 94	unique_body_mapped 37	added 29	readthrough 0	not_longer 8	genomic_open 0	genomic_Arun_median 0	read_tail_median 23	added_with_shorter_T_run 19
-B1	SRR16904343	molecules 6	unique_body_mapped 2	added 2	readthrough 0	not_longer 0	genomic_open 0	genomic_Arun_median 0	read_tail_median 51	added_with_shorter_T_run 0
-B1	SRR16904342	molecules 26	unique_body_mapped 11	added 4	readthrough 7	not_longer 0	genomic_open 0	genomic_Arun_median 20	read_tail_median 40	added_with_shorter_T_run 0
-B2	SRR16904343	molecules 8066	unique_body_mapped 2531	added 2124	readthrough 192	not_longer 215	genomic_open 0	genomic_Arun_median 12	read_tail_median 200	added_with_shorter_T_run 1108
-B2	SRR16904342	molecules 8933	unique_body_mapped 2755	added 2204	readthrough 290	not_longer 261	genomic_open 0	genomic_Arun_median 12	read_tail_median 200	added_with_shorter_T_run 1132
 CAN	ERR14857342	molecules 1921	unique_body_mapped 202	added 123	readthrough 30	not_longer 49	genomic_open 0	genomic_Arun_median 12	read_tail_median 48	added_with_shorter_T_run 24
