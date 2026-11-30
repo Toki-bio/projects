@@ -1,0 +1,5 @@
+subfam	firm_assigned	soft_assigned	total_assigned	leak_n	conf_alt_n	firm_pct	total_pct	leak_pct	conf_alt_pct	sim_mean	sim_median
+Bov-tA	562577	61221	623798	36468	92093	63.47	70.38	6.48	16.37	0.6027	0.6134
+CHRS-1	122389	24439	146828	6023	1053	13.81	16.57	4.92	0.86	0.5124	0.5119
+Bovc-tA2	68027	5028	73055	4554	37642	7.68	8.24	6.69	55.33	0.5671	0.5179
+CHRS-2	40607	2037	42644	37	23586	4.58	4.81	0.09	58.08	0.4713	0.4685

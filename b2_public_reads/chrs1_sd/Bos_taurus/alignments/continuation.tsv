@@ -1,0 +1,17 @@
+plate	side	status	bp	cover_at_end
+bta_Bov-tA_rand100.aln.fa	3	none	0	1.0
+bta_Bov-tA_rand100.aln.fa	5	none	0	1.0
+bta_Bov-tA_top100.aln.fa	3	none	0	1.0
+bta_Bov-tA_top100.aln.fa	5	none	0	1.0
+bta_Bovc-tA2_rand100.aln.fa	3	none	0	1.0
+bta_Bovc-tA2_rand100.aln.fa	5	none	0	0.48
+bta_Bovc-tA2_top100.aln.fa	3	none	0	1.0
+bta_Bovc-tA2_top100.aln.fa	5	none	0	1.0
+bta_CHRS-1_rand100.aln.fa	3	none	0	1.0
+bta_CHRS-1_rand100.aln.fa	5	none	0	1.0
+bta_CHRS-1_top100.aln.fa	3	none	0	1.0
+bta_CHRS-1_top100.aln.fa	5	none	0	1.0
+bta_CHRS-2_rand100.aln.fa	3	none	0	1.0
+bta_CHRS-2_rand100.aln.fa	5	ends	8	1.0
+bta_CHRS-2_top100.aln.fa	3	none	0	1.0
+bta_CHRS-2_top100.aln.fa	5	ends	10	1.0

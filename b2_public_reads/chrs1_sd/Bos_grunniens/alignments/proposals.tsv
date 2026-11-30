@@ -1,0 +1,13 @@
+plate	subfamily	orig_len	add5_bp	add5_ungapped	add5_support	add5_null	add3_bp	add3_ungapped	add3_support	add3_null	trim5_bp	trim5_support	trim3_bp	trim3_support	copies	rebuilt_vs_orig
+bgr_Bov-tA_rand100.aln.fa	Bov-tA	209	0				1	0.00	0.00	0.00	1	0.00	0		100	0.97
+bgr_Bov-tA_subfam.aln.fa	Bov-tA	209	0				0				0		2	1.00	200	0.98
+bgr_Bov-tA_top100.aln.fa	Bov-tA	209	1	0.50	0.50	0.50	0				0		2	0.50	100	1.00
+bgr_Bovc-tA2_rand100.aln.fa	Bovc-tA2	329	0				0				0		16	0.31	100	0.98
+bgr_Bovc-tA2_subfam.aln.fa	Bovc-tA2	329	0				0				1	1.00	16	0.38	200	0.98
+bgr_Bovc-tA2_top100.aln.fa	Bovc-tA2	329	0				0				0		12	0.33	100	0.98
+bgr_CHRS-1_rand100.aln.fa	CHRS-1	118	4	0.25	0.25	0.25	4	0.50	0.50	0.50	0		0		100	0.96
+bgr_CHRS-1_subfam.aln.fa	CHRS-1	118	0				0				0		0		200	0.93
+bgr_CHRS-1_top100.aln.fa	CHRS-1	118	7	0.29	0.29	0.29	10	0.60	0.60	0.60	0		0		100	0.98
+bgr_CHRS-2_rand100.aln.fa	CHRS-2	321	11	0.82	0.82	0.73	5	0.40	0.40	0.40	0		0		100	0.97
+bgr_CHRS-2_subfam.aln.fa	CHRS-2	321	0				0				0		0		200	0.96
+bgr_CHRS-2_top100.aln.fa	CHRS-2	321	28	0.64	0.71	0.68	0				0		0		100	0.97
