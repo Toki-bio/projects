@@ -1,0 +1,24 @@
+CRR2020193.tsv cols1-22 identical to ends2
+CRR2020194.tsv cols1-22 identical to ends2
+CRR2020225.tsv cols1-22 identical to ends2
+CRR2020226.tsv cols1-22 identical to ends2
+CRR2020227.tsv cols1-22 identical to ends2
+CRR2020228.tsv cols1-22 identical to ends2
+== brain  tail_end: A_at_adapter 86053, ends_not_A 144222, no_adapter 15856
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=10506       60     3447     6476      471       44        3        5
+  excess n=11063       18     1415     6706     2099      656      140       29   (anchor fail 1054)
+  noise pct 50/90/95/99/99.9/max: 2 16 24 43 75 221
+  excess pct 50/90/95/99/max: 16 44 59 89 210
+== testis  tail_end: A_at_adapter 29942, ends_not_A 143670, no_adapter 10772
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=15062       57     5063     9238      609       67        5       23
+  excess n=5087       11      892     3137      770      219       43       15   (anchor fail 608)
+  noise pct 50/90/95/99/99.9/max: 2 16 24 44 167 459
+  excess pct 50/90/95/99/max: 13 37 54 84 193
+== sperm  tail_end: A_at_adapter 12226, ends_not_A 99799, no_adapter 6842
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=3016       15      988     1879      114       15        1        4
+  excess n=1824        7      339     1121      266       69       20        2   (anchor fail 234)
+  noise pct 50/90/95/99/99.9/max: 2 15 23 44 165 380
+  excess pct 50/90/95/99/max: 13 36 50 81 129
