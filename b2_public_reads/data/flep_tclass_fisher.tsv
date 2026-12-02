@@ -1,0 +1,12 @@
+test	group_a	a_yes	a_n	group_b	b_yes	b_n	odds_ratio	p
+T+	added	177	212	templated	4501	5659	1.30	0.19
+T+	added	177	212	untailed	7386	8661	0.87	0.49
+T+	added	177	212	readthrough	4595	8336	4.12	5.9e-18
+T+	added	177	212	genome	98204	247800	7.70	2.9e-39
+T+strong	added	107	212	templated	2364	5659	1.42	0.013
+T+strong	added	107	212	untailed	4733	8661	0.85	0.24
+T+strong	added	107	212	readthrough	943	8336	7.99	3.9e-43
+T+strong	added	107	212	genome	47037	247800	4.35	7.5e-25
+in_FLAM_proven	added	56	212	templated	880	5659	1.95	7.5e-05
+in_FLAM_proven	added	56	212	untailed	1113	8661	2.43	1.6e-07
+in_FLAM_proven	added	56	212	readthrough	435	8336	6.52	4e-23

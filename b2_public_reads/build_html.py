@@ -235,6 +235,35 @@ H.append(f"""<section class="prose"><h2>A ligation library from organs: FLEP-seq
 <div class="tw"><table><thead><tr><th>Sample</th><th>Reads</th><th>B2 reads</th><th>Whole B2 molecules</th><th>With an A-run</th><th>Read ends in A at the 3' adapter</th><th>Placed, genome A-run measured</th><th>Added tail &gt; 80 nt</th><th>Read-through molecules (noise)</th><th>Noise &gt; 80 nt</th><th>Noise 99th percentile, nt</th></tr></thead><tbody>{frow}</tbody></table></div>
 <p>An A-run in the read can be the copy's own genomic A-run, so each tail was compared with the genome. "Placed" = the authors' alignment has mapping quality (MAPQ) ≥ 20 and aligns the read's B2 end base, which ties the read to one copy. For a read ending in A at the adapter, the 12 read bases before the A-run were matched in the genome next to the copy, and the excess = read A-run minus the genomic A-run there. The noise of this comparison was measured on molecules that read on through the A-run into the copy's flank (read length from the B2 end to the flank minus the genome length): it is centred near +2 nt and 1 % of molecules exceed {min(fv(r,'noise_p99') for r in fl)}-{max(fv(r,'noise_p99') for r in fl)} nt. Most placed tails are the copy's own A-run: median excess {fmed.get('brain')} nt (brain), {fmed.get('testis')} (testis), {fmed.get('sperm')} (sperm), from <code>data/flep_rule_h_distributions.txt</code>. With the cutoff excess &gt; 80 nt, {fadd:,} molecules carry an added tail, against the count expected from the noise alone: {fexp}. They come from {int(fcop[0]):,} copies, {fcop[-1]} of them with two or more such molecules (<code>data/flep_added80_copy_counts.txt</code>).</p>
 <p>Evidence: <a href="{esc(va('proof/FLEP_B2_added80_evidence.fa', 'FLEP-seq2 B2 added tails >80 nt'))}">alignment of the 15 copies with most added-tail molecules</a> (each: the genome from 189 nt before the B2 end to 200 nt after it, flank in lower case; two other molecules of the same copy; up to three added-tail molecules; read to the 3' adapter, adapter in lower case). On several copies the genome has no A-run after the T-run (chr5:73542175, chr11:120345060), templated molecules end at the T-run with a short A-run, and added-tail molecules carry 83-186 A at the same place.</p></section>""")
+# FLEP-seq2 copies: T class and overlap with FLAM-seq proven copies (scripts 127 v2, 128; data/flep_tclass_overlap_summary.txt,
+# data/flep_tclass_fisher.tsv; genome row from data/b2_tclass_v2_summary.txt = 33 v2 summary)
+tcls, tov, sec = {}, {}, ""
+for line in open(os.path.join(d, "data", "flep_tclass_overlap_summary.txt"), encoding="utf-8"):
+    line = line.rstrip("\n")
+    if line.startswith("== "): sec = line; continue
+    if sec.startswith("== FLEP T class"):
+        g_, c_, n_, _ = line.split("\t"); tcls.setdefault(g_, {})[c_] = int(n_)
+    elif sec.startswith("== overlap"):
+        m_ = re.match(r"(\S+) FLAM:(\S+) (\d+) of (\d+)", line)
+        o_ = tov.setdefault(m_.group(1), [0, int(m_.group(4))]); o_[0] += int(m_.group(3)) if "proven_added" in m_.group(2) else 0
+tgen = {}
+for line in open(os.path.join(d, "data", "b2_tclass_v2_summary.txt"), encoding="utf-8"):
+    f_ = line.split("\t")
+    if f_[0] in ("genome", "proven_added") and len(f_) >= 3: tgen.setdefault(f_[0], {})[f_[1]] = int(f_[2])
+tfi = {}
+for line in list(open(os.path.join(d, "data", "flep_tclass_fisher.tsv"), encoding="utf-8"))[1:]:
+    f_ = line.rstrip("\n").split("\t"); tfi[(f_[0], f_[4])] = f_[8]
+def tpc(dd, strong=False):
+    n_ = sum(dd.values()); t_ = dd.get("T+strong", 0) + (0 if strong else dd.get("T+weak", 0)); return f"{t_:,} ({100*t_/n_:.0f} %)"
+TGL = [("added", "Added tail &gt; 80 nt"), ("templated", "A-run as long as the genome's (excess ≤ 24 nt)"), ("untailed", "No tail, 3' adapter at the B2 end"), ("readthrough", "Read-through into the copy's flank")]
+def pv(t, g): return "" if g == "added" else f" <span class=\"fitwhy\">p {tfi.get((t, g), '')}</span>"
+tcrow = "".join(f"<tr><td>{lab}</td><td>{sum(tcls[g].values()):,}</td><td>{tpc(tcls[g])}{pv('T+', g)}</td><td>{tpc(tcls[g], True)}{pv('T+strong', g)}</td><td>{tov[g][0]:,} ({100*tov[g][0]/tov[g][1]:.0f} %){pv('in_FLAM_proven', g)}</td></tr>" for g, lab in TGL)
+tcrow += f"<tr><td>Genome (B2 copy library)</td><td>{sum(tgen['genome'].values()):,}</td><td>{tpc(tgen['genome'])}{pv('T+', 'genome')}</td><td>{tpc(tgen['genome'], True)}{pv('T+strong', 'genome')}</td><td></td></tr>"
+tcrow += f"<tr><td>FLAM-seq brain, proven added (for comparison)</td><td>{sum(tgen['proven_added'].values()):,}</td><td>{tpc(tgen['proven_added'])}</td><td>{tpc(tgen['proven_added'], True)}</td><td></td></tr>"
+H.append(f"""<section class="prose"><h2>FLEP-seq2: which copies the molecules come from</h2>
+<p>Each placed FLEP-seq2 molecule was assigned to the B2 copy of the sear2k library whose B2 end lies within 20 nt of the molecule's genome B2-end base, same strand; the copy's T class is the one used above for FLAM-seq (T+ = AATAAA followed by a terminator; strong = ≥ 4 T, weak = TCTTT or TTT). Counts are distinct copies, organs pooled. The last column gives how many of these copies are also among the copies with proven added tails in FLAM-seq brain nuclei. p = two-sided Fisher exact test of the added-tail group against that group. From <code>data/flep_tclass_overlap_summary.txt</code> and <code>data/flep_tclass_fisher.tsv</code> (scripts 127, 128).</p>
+<div class="tw"><table><thead><tr><th>Molecules (placed)</th><th>Copies</th><th>T+</th><th>T+ strong</th><th>Also proven added in FLAM-seq brain</th></tr></thead><tbody>{tcrow}</tbody></table></div>
+<p>The T+ structure goes with molecules that stop at the copy's end: copies giving added tails, templated A-runs or no tail are all mostly T+ and do not differ from each other in T+ (strong terminators are slightly more frequent among added-tail copies than among templated ones), whereas read-through molecules come from copies that are T+ much less often. Copies with added tails in FLEP-seq2 are more often among the FLAM-seq proven copies than copies giving templated or untailed molecules (odds ratio 2.0 and 2.4), so the two libraries, from different mice and methods, point to the same tailed copies.</p></section>""")
 # Library methods, brief form of data/supp_table_methods.tsv (agent table 2026-12-02, quotes in data/supp_table_methods.md)
 mt = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "supp_table_methods.tsv"), encoding="utf-8") if l.strip()][1:]
 def cut(x):

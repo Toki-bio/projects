@@ -1,0 +1,100 @@
+== molecules per FLEP group and organ, and with a library copy
+added brain 169 163
+added sperm 22 20
+added testis 58 55
+readthrough brain 7969 6829
+readthrough sperm 3504 2938
+readthrough testis 16794 14860
+templated brain 8139 7930
+templated sperm 1467 1429
+templated testis 4040 3898
+untailed brain 12772 12445
+untailed sperm 5042 4643
+untailed testis 14391 13932
+== FLEP T class, DISTINCT copies per group (all organs pooled)
+added	noPAS	4	0.019
+added	noPAS_ATTAAA	1	0.005
+added	PAS_noterm	16	0.075
+added	T-rudimentary	14	0.066
+added	T+strong	107	0.505
+added	T+weak	70	0.330
+readthrough	noPAS	979	0.117
+readthrough	noPAS_ATTAAA	164	0.020
+readthrough	PAS_noterm	1358	0.163
+readthrough	T-rudimentary	1240	0.149
+readthrough	T+strong	943	0.113
+readthrough	T+weak	3652	0.438
+templated	noPAS	155	0.027
+templated	noPAS_ATTAAA	42	0.007
+templated	PAS_noterm	427	0.075
+templated	T-rudimentary	534	0.094
+templated	T+strong	2364	0.418
+templated	T+weak	2137	0.378
+untailed	noPAS	465	0.054
+untailed	noPAS_ATTAAA	103	0.012
+untailed	PAS_noterm	272	0.031
+untailed	T-rudimentary	435	0.050
+untailed	T+strong	4733	0.546
+untailed	T+weak	2653	0.306
+== FLEP added copies by organ, distinct, T+ (strong+weak) / all
+sperm 18/20
+testis 50/54
+brain 113/142
+== overlap: FLEP copies (distinct, by group) also in a FLAM-seq brain group
+added FLAM:none 155 of 212
+added FLAM:placed_no_tail,proven_added 2 of 212
+added FLAM:placed_readthrough 1 of 212
+added FLAM:placed_readthrough,proven_added 3 of 212
+added FLAM:proven_added 51 of 212
+readthrough FLAM:none 7863 of 8336
+readthrough FLAM:placed_no_tail 4 of 8336
+readthrough FLAM:placed_no_tail,placed_readthrough,proven_added 6 of 8336
+readthrough FLAM:placed_no_tail,proven_added 8 of 8336
+readthrough FLAM:placed_readthrough 34 of 8336
+readthrough FLAM:placed_readthrough,proven_added 18 of 8336
+readthrough FLAM:proven_added 403 of 8336
+templated FLAM:none 4739 of 5659
+templated FLAM:placed_no_tail 6 of 5659
+templated FLAM:placed_no_tail,placed_readthrough,proven_added 4 of 5659
+templated FLAM:placed_no_tail,proven_added 11 of 5659
+templated FLAM:placed_readthrough 34 of 5659
+templated FLAM:placed_readthrough,proven_added 21 of 5659
+templated FLAM:proven_added 844 of 5659
+untailed FLAM:none 7517 of 8661
+untailed FLAM:placed_no_tail 7 of 8661
+untailed FLAM:placed_no_tail,placed_readthrough,proven_added 3 of 8661
+untailed FLAM:placed_no_tail,proven_added 9 of 8661
+untailed FLAM:placed_readthrough 24 of 8661
+untailed FLAM:placed_readthrough,proven_added 16 of 8661
+untailed FLAM:proven_added 1085 of 8661
+== same, brain FLEP molecules only
+added FLAM:none 102 of 142
+added FLAM:placed_no_tail,proven_added 1 of 142
+added FLAM:placed_readthrough 1 of 142
+added FLAM:placed_readthrough,proven_added 2 of 142
+added FLAM:proven_added 36 of 142
+readthrough FLAM:none 2802 of 3097
+readthrough FLAM:placed_no_tail 3 of 3097
+readthrough FLAM:placed_no_tail,placed_readthrough,proven_added 5 of 3097
+readthrough FLAM:placed_no_tail,proven_added 6 of 3097
+readthrough FLAM:placed_readthrough 18 of 3097
+readthrough FLAM:placed_readthrough,proven_added 16 of 3097
+readthrough FLAM:proven_added 247 of 3097
+templated FLAM:none 2803 of 3510
+templated FLAM:placed_no_tail 4 of 3510
+templated FLAM:placed_no_tail,placed_readthrough,proven_added 4 of 3510
+templated FLAM:placed_no_tail,proven_added 10 of 3510
+templated FLAM:placed_readthrough 26 of 3510
+templated FLAM:placed_readthrough,proven_added 18 of 3510
+templated FLAM:proven_added 645 of 3510
+untailed FLAM:none 3516 of 4413
+untailed FLAM:placed_no_tail 4 of 4413
+untailed FLAM:placed_no_tail,placed_readthrough,proven_added 3 of 4413
+untailed FLAM:placed_no_tail,proven_added 8 of 4413
+untailed FLAM:placed_readthrough 16 of 4413
+untailed FLAM:placed_readthrough,proven_added 14 of 4413
+untailed FLAM:proven_added 852 of 4413
+== FLAM groups: distinct library copies
+placed_readthrough 140
+proven_added 2237
+placed_no_tail 53
