@@ -227,12 +227,25 @@ def ref(x):
     m = re.search(r"(19|20)\d\d", x)
     first = x.split(",")[0].split(" ")[0] if not x.startswith(("Name", "ONT")) else x.split(" ")[0]
     return f"{first} {m.group(0)}" if m and not x.startswith(("Name", "ONT")) else cut(x)
+def fit(r):
+    # suitability rule for whole pol III SINE RNAs with the RNA's own tail (owner asked for colours, 2026-12-02); from the table's own columns
+    w = lambda x: x.strip().lower().split(" ")[0].rstrip(",;:")
+    own, span, nona, pol3, five = w(r[7]), w(r[9]), w(r[8]), r[5].strip().lower(), r[4].strip().lower()
+    if span not in ("yes", "partly"): return "no", "no read spans the molecule"
+    if own != "yes": return "no", "tail made by primer or method"
+    why = []
+    if five.startswith("none"): why.append("5' end not marked")
+    if span == "partly": why.append("5' end often lost")
+    if nona != "yes": why.append("poly(A)-selected")
+    if w(pol3) == "no": why.append("cap-dependent" if "cap" in five else "pol III 5' end not marked")
+    return ("partly", "; ".join(dict.fromkeys(why))) if why else ("yes", "whole molecule, own tail, 5' end marked")
+FITC = {"yes": "fit-y", "partly": "fit-p", "no": "fit-n"}
 mrow = "".join(
-    f"<tr><td>{esc(cut(r[0]))}</td><td>{esc(ref(r[1]))}</td><td>{esc(cut(r[2]))}</td><td>{esc(cut(r[3]))}</td><td>{esc(cut(r[4]))}</td>"
+    f"<tr class=\"{FITC[fit(r)[0]]}\"><td><b>{esc(cut(r[0]))}</b><br><span class=\"fitwhy\">{esc(fit(r)[1])}</span></td><td>{esc(ref(r[1]))}</td><td>{esc(cut(r[2]))}</td><td>{esc(cut(r[3]))}</td><td>{esc(cut(r[4]))}</td>"
     f"<td>{esc(cut(r[6]))}</td><td>{esc(word(r[7]))}</td><td>{esc(word(r[8]))}</td><td>{esc(p3(r[5]))}</td><td>{esc(p3(r[11]))}</td></tr>" for r in mt)
 H.append(f"""<section class="prose"><h2>Library methods: what each read can show</h2>
-<p>One row per RNA sequencing method met in this project. "Tail is the RNA's own" = the A-run in the read was in the RNA, not made by an oligo(dT) primer. "Pol III 5' end" = whether a 5'-triphosphate end (pol III RNA, B2, Alu) can be marked. Most cells are cut at the first clause (the pol III and "Used here" columns are not); the full table with references, evidence status and a source quote for each method's chemistry is <code>data/supp_table_methods.tsv</code> and <code>data/supp_table_methods.md</code> (draft supplementary table; papers read 2026-12-02, some only as abstract, as noted there).</p>
-<div class="tw"><table class="mtab"><thead><tr><th>Method</th><th>Reference</th><th>Platform</th><th>RNA input</th><th>5' end marked by</th><th>3' end captured by</th><th>Tail is the RNA's own</th><th>Non-poly(A) RNA</th><th>Pol III 5' end</th><th>Used here</th></tr></thead><tbody>{mrow}</tbody></table></div></section>""")
+<p>One row per RNA sequencing method met in this project. "Tail is the RNA's own" = the A-run in the read was in the RNA, not made by an oligo(dT) primer. "Pol III 5' end" = whether a 5'-triphosphate end (pol III RNA, B2, Alu) can be marked. Most cells are cut at the first clause (the pol III and "Used here" columns are not); the full table with references, evidence status and a source quote for each method's chemistry is <code>data/supp_table_methods.tsv</code> and <code>data/supp_table_methods.md</code> (draft supplementary table; papers read 2026-12-02, some only as abstract, as noted there). Row colour = fit for our task, by a fixed rule on the table's own columns: <b>green</b>, the tail is the RNA's own, one read spans the molecule, the 5' end is marked, non-poly(A) RNA is kept and a pol III 5' end is not excluded; <b>amber</b>, own tail and whole molecule but one of the other conditions fails (reason given); <b>red</b>, the tail is made by an oligo(dT) primer or added by the method, or no read spans the molecule.</p>
+<div class="tw"><table class="mtab"><thead><tr><th>Method (fit for whole pol III SINE RNAs)</th><th>Reference</th><th>Platform</th><th>RNA input</th><th>5' end marked by</th><th>3' end captured by</th><th>Tail is the RNA's own</th><th>Non-poly(A) RNA</th><th>Pol III 5' end</th><th>Used here</th></tr></thead><tbody>{mrow}</tbody></table></div></section>""")
 H.append("""<section class="prose"><h2>Datasets being added</h2><ul class="tight">
 <li>FLEP-seq2 mouse organ atlas (Lei et al. 2026, Nat Commun, <a href="https://doi.org/10.1038/s41467-026-71703-6">doi:10.1038/s41467-026-71703-6</a>; GSA CRA028430): rRNA-depleted total RNA, 3' adapter ligation, strand-switching 5' mark, nanopore. Brain, testis and sperm (2 replicates each) are being downloaded.</li>
 <li>TERA-seq (true end-to-end RNA sequencing; Ibrahim et al. 2021, NAR, <a href="https://doi.org/10.1093/nar/gkab713">doi:10.1093/nar/gkab713</a>): nanopore direct RNA with adapters ligated to both native ends. In its 5TERA3 libraries, total RNA depleted of rRNA and "abundant small, non-coding RNAs" is treated with RppH (RNA 5' pyrophosphohydrolase) before 5' adapter ligation, so triphosphate pol III ends can be marked too, and the 3' adapter is ligated with or without a poly(A) tail. Human HeLa only, so for Alu, not B2; whether the small-RNA depletion probes also removed 7SL-like (Alu) RNA is not established. The three 5TERA3 runs (SRR12961083, SRR12961082, SRR12961081; PRJNA673166) are being screened for Alu with the authors' own 5'-adapter trimming; in a 20,000-read test per run, whole 7SL molecules started at the trimmed 5' end, so the 5' mark works for pol III RNA.</li>

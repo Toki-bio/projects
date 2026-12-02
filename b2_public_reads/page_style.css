@@ -38,3 +38,7 @@ svg .s-tso{fill:var(--line);stroke:var(--tso)} svg .s-b2{fill:var(--b2)} svg .s-
 svg .s-gi{fill:var(--gi)} svg .s-bc{fill:var(--bc);opacity:.6}
 dl.abbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,28em),1fr));gap:4px 24px;margin:0;font-size:.88rem}
 dl.abbr div{display:flex;gap:8px} dl.abbr dt{font-family:var(--mono);min-width:6.5em;flex-shrink:0} dl.abbr dd{margin:0}
+/* methods table: fit for whole pol III SINE RNAs (green / amber / red), tint + left bar, readable in both themes */
+tr.fit-y td{background:color-mix(in srgb,var(--moss) 24%,var(--panel))} tr.fit-p td{background:color-mix(in srgb,var(--amber) 24%,var(--panel))} tr.fit-n td{background:color-mix(in srgb,var(--rust) 14%,var(--panel))}
+tr.fit-y td:first-child{box-shadow:inset 6px 0 var(--moss)} tr.fit-p td:first-child{box-shadow:inset 6px 0 var(--amber)} tr.fit-n td:first-child{box-shadow:inset 6px 0 var(--rust)}
+.fitwhy{font-size:.8rem;color:var(--muted)}
