@@ -193,6 +193,29 @@ H.append(f"""<section class="prose"><h2>Pol III dependence: TFIIIC depletion in 
 <div class="tw"><table><thead><tr><th>RNA</th><th>Polymerase / role</th><th>Control 4 h</th><th>dTAG13 4 h</th><th>Ratio</th><th>Control 24 h</th><th>dTAG13 24 h</th><th>Ratio</th></tr></thead><tbody>{''.join(prow)}</tbody></table></div>
 <p>B2 RNA falls by about a fifth after TFIIIC loss, with no overlap between replicates; 5S falls more, while the TFIIIC-independent pol III RNAs (7SK, RPPH1) and the pol II mRNAs do not fall. The B2 drop is a lower bound for its pol III part, because these short reads also count B2 sequence inside pol II transcripts.</p></section>""")
 
+# TLDR-seq (cap-trapped, 3' adapter ligation) mouse ES cells, toy: first 2,000 reads per run
+tl_end = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "tldr_toy_ends_summary.tsv"), encoding="utf-8") if l.strip()][1:]
+tl_pan = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "tldr_toy_panel_summary.tsv"), encoding="utf-8") if l.strip()][1:]
+cap_of = {"U1": "TMG cap (pol II)", "U2": "TMG cap (pol II)", "histone": "m7G cap (pol II)", "Gapdh": "m7G cap (pol II)", "Actb": "m7G cap (pol II)",
+          "B2": "? (pol III start expected)", "7SK": "methyl-phosphate cap (pol III)", "U6": "methyl-phosphate cap (pol III)",
+          "5S": "none, 5' triphosphate (pol III)", "7SL": "none, 5' triphosphate (pol III)", "tRNA": "none (pol III, processed)", "RPPH1": "none, 5' triphosphate (pol III)"}
+tp = {}
+for r in tl_pan:
+    g = r[1]; tp.setdefault(g, [0, 0, 0])
+    for i in range(3): tp[g][i] += int(r[2 + i])
+torder = ["U2", "U1", "histone", "Gapdh", "Actb", "B2", "7SK", "5S", "7SL", "RPPH1", "tRNA", "U6"]
+trow = "".join(f"<tr><td>{esc(g)}</td><td>{esc(cap_of[g])}</td><td>{tp[g][0]:,}</td><td>{tp[g][1]:,}</td><td>{tp[g][2]:,}</td></tr>" for g in torder if g in tp)
+tsum = [sum(int(r[k]) for r in tl_end) for k in (2, 7, 8, 9)]
+H.append(f"""<section class="prose"><h2>A cap-trapped library: TLDR-seq of mouse embryonic stem cells</h2>
+<p>TLDR-seq (true length of diverse capped RNA sequencing; Auxillos et al. 2025, NAR; GEO GSE279131) ligates an adapter to the 3' end of all RNA, keeps only molecules that pass cap trapping, and adds a 5' adapter; nanopore reads then run from the RNA's first base to its 3' end, tail included, with no oligo(dT). Three mouse embryonic stem cell runs (SRR30923612, SRR30923620, SRR30923611), first 2,000 reads each: {tsum[0]} B2 reads, {tsum[1]} whole B2 molecules (B2 from consensus position 1-3 right after the 5' adapter), {tsum[2]} of them with an A-run after the B2 (≥ 10 A within 60 nt, A/T linker allowed, as in the table of public runs above), {tsum[3]} of those with TTTT or TCTTT just before it. From <code>data/tldr_toy_ends_summary.tsv</code>.</p>
+<p>Cap trapping should remove pol III RNAs, which start with a triphosphate. To see how strict it is, the same reads were mapped to a panel of RNAs with known 5' ends; a molecule counts as whole when it starts at reference position 1-3 at the same distance from the 5' adapter, and "with A-run" here means ≥ 10 A starting within 15 nt after the aligned end (a stricter rule, so B2 has fewer than above). Gapdh and Actb give no whole molecules because their RefSeq 5' ends do not match the reads (not studied). Pooled over the three runs, from <code>data/tldr_toy_panel_summary.tsv</code>:</p>
+<div class="tw"><table><thead><tr><th>RNA</th><th>5' end</th><th>Reads</th><th>Whole molecules</th><th>Whole, with A-run</th></tr></thead><tbody>{trow}</tbody></table></div>
+<p>Capped RNAs come through in hundreds. 7SK, which has no m7G cap, comes through about as often as B2, so this cap trapping is not strict and the library cannot tell whether B2 RNAs carry a cap. What it does show: whole B2 molecules with A-runs exist in a third library type, made by 3' ligation, and in the same reads the other whole molecules almost never end in an A-run. Nanopore tail lengths are not used here. The full runs (16.8 M reads) are being screened.</p></section>""")
+H.append("""<section class="prose"><h2>Datasets being added</h2><ul class="tight">
+<li>FLEP-seq2 mouse organ atlas (Lei et al. 2026, Nat Commun, <a href="https://doi.org/10.1038/s41467-026-71703-6">doi:10.1038/s41467-026-71703-6</a>; GSA CRA028430): rRNA-depleted total RNA, 3' adapter ligation, strand-switching 5' mark, nanopore. Brain, testis and sperm (2 replicates each) are being downloaded.</li>
+<li>TERA-seq (true end-to-end RNA sequencing; Ibrahim et al. 2021, NAR, <a href="https://doi.org/10.1093/nar/gkab713">doi:10.1093/nar/gkab713</a>): nanopore direct RNA with adapters ligated to both native ends. In its 5TERA3 libraries, total RNA depleted of rRNA and "abundant small, non-coding RNAs" is treated with RppH (RNA 5' pyrophosphohydrolase) before 5' adapter ligation, so triphosphate pol III ends can be marked too, and the 3' adapter is ligated with or without a poly(A) tail. Human HeLa only, so for Alu, not B2; whether the small-RNA depletion probes also removed 7SL-like (Alu) RNA is not established. Accession PRJNA673166 as given by the dataset search, not yet opened.</li>
+</ul></section>""")
+
 os_rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "othersine_summary.tsv"), encoding="utf-8") if l.strip()]
 seen_md5_dup = {"SRR25435221"}            # identical reads to SRR24283328 (same sample.fa md5)
 bad_peak = {r[1] for r in os_rows if r[8] not in ("NA",) and int(r[8]) > 40}
@@ -393,6 +416,11 @@ H.append("""<section class="prose"><h2>Abbreviations</h2><dl class="abbr">
 <div><dt>RT</dt><dd>reverse transcription</dd></div>
 <div><dt>BED</dt><dd>browser extensible data (interval file)</dd></div>
 <div><dt>nt</dt><dd>nucleotides</dd></div>
+<div><dt>TLDR-seq</dt><dd>true length of diverse capped RNA sequencing</dd></div>
+<div><dt>m7G cap</dt><dd>7-methylguanosine cap of pol II mRNAs</dd></div>
+<div><dt>TMG cap</dt><dd>2,2,7-trimethylguanosine cap of U snRNAs</dd></div>
+<div><dt>snRNA</dt><dd>small nuclear RNA</dd></div>
+<div><dt>pol II</dt><dd>RNA polymerase II</dd></div>
 </dl></section></main>""")
 open(out, "w", encoding="utf-8", newline="\n").write("\n".join(H))
 print("wrote", out)

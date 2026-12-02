@@ -1,0 +1,4 @@
+run	sample	b2_reads	anchor	anchored_reads	peak_d	reads_at_peak	at_start	at_start_polyA	at_start_polyA_term	readstart	readstart_polyA
+SRR30923611	TLDR-Seq_mES-ZCCHC8_bc9	19	TLDR	8	1	4	7	4	4	0	0
+SRR30923612	TLDR-Seq_mES-WT1_bc9	12	TLDR	6	1	4	6	3	2	0	0
+SRR30923620	TLDR-Seq_mES-RBM7_bc9	22	TLDR	17	1	8	15	7	5	0	0
