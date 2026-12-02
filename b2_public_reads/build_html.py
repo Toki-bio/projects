@@ -211,9 +211,31 @@ H.append(f"""<section class="prose"><h2>A cap-trapped library: TLDR-seq of mouse
 <p>Cap trapping should remove pol III RNAs, which start with a triphosphate. To see how strict it is, the same reads were mapped to a panel of RNAs with known 5' ends; a molecule counts as whole when it starts at reference position 1-3 at the same distance from the 5' adapter, and "with A-run" here means ≥ 10 A starting within 15 nt after the aligned end (a stricter rule, so B2 has fewer than above). Gapdh and Actb give no whole molecules because their RefSeq 5' ends do not match the reads (not studied). Pooled over the three runs, from <code>data/tldr_toy_panel_summary.tsv</code>:</p>
 <div class="tw"><table><thead><tr><th>RNA</th><th>5' end</th><th>Reads</th><th>Whole molecules</th><th>Whole, with A-run</th></tr></thead><tbody>{trow}</tbody></table></div>
 <p>Capped RNAs come through in hundreds. 7SK, which has no m7G cap, comes through about as often as B2, so this cap trapping is not strict and the library cannot tell whether B2 RNAs carry a cap. What it does show: whole B2 molecules with A-runs exist in a third library type, made by 3' ligation, and in the same reads the other whole molecules almost never end in an A-run. Nanopore tail lengths are not used here. The full runs (16.8 M reads) are being screened.</p></section>""")
+# Library methods, brief form of data/supp_table_methods.tsv (agent table 2026-12-02, quotes in data/supp_table_methods.md)
+mt = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "supp_table_methods.tsv"), encoding="utf-8") if l.strip()][1:]
+def cut(x):
+    x = x.strip()
+    for sep in ("; ", " ("):
+        if sep in x: x = x.split(sep)[0]
+    return x
+def word(x):
+    w = x.strip().split(" ")[0].rstrip(",;:").lower()
+    return w if w in ("yes", "no", "partly") else cut(x)
+def p3(x):
+    return re.sub(r'\s*\([^()]{4,}\)', '', x).strip()
+def ref(x):
+    m = re.search(r"(19|20)\d\d", x)
+    first = x.split(",")[0].split(" ")[0] if not x.startswith(("Name", "ONT")) else x.split(" ")[0]
+    return f"{first} {m.group(0)}" if m and not x.startswith(("Name", "ONT")) else cut(x)
+mrow = "".join(
+    f"<tr><td>{esc(cut(r[0]))}</td><td>{esc(ref(r[1]))}</td><td>{esc(cut(r[2]))}</td><td>{esc(cut(r[3]))}</td><td>{esc(cut(r[4]))}</td>"
+    f"<td>{esc(cut(r[6]))}</td><td>{esc(word(r[7]))}</td><td>{esc(word(r[8]))}</td><td>{esc(p3(r[5]))}</td><td>{esc(p3(r[11]))}</td></tr>" for r in mt)
+H.append(f"""<section class="prose"><h2>Library methods: what each read can show</h2>
+<p>One row per RNA sequencing method met in this project. "Tail is the RNA's own" = the A-run in the read was in the RNA, not made by an oligo(dT) primer. "Pol III 5' end" = whether a 5'-triphosphate end (pol III RNA, B2, Alu) can be marked. Most cells are cut at the first clause (the pol III and "Used here" columns are not); the full table with references, evidence status and a source quote for each method's chemistry is <code>data/supp_table_methods.tsv</code> and <code>data/supp_table_methods.md</code> (draft supplementary table; papers read 2026-12-02, some only as abstract, as noted there).</p>
+<div class="tw"><table class="mtab"><thead><tr><th>Method</th><th>Reference</th><th>Platform</th><th>RNA input</th><th>5' end marked by</th><th>3' end captured by</th><th>Tail is the RNA's own</th><th>Non-poly(A) RNA</th><th>Pol III 5' end</th><th>Used here</th></tr></thead><tbody>{mrow}</tbody></table></div></section>""")
 H.append("""<section class="prose"><h2>Datasets being added</h2><ul class="tight">
 <li>FLEP-seq2 mouse organ atlas (Lei et al. 2026, Nat Commun, <a href="https://doi.org/10.1038/s41467-026-71703-6">doi:10.1038/s41467-026-71703-6</a>; GSA CRA028430): rRNA-depleted total RNA, 3' adapter ligation, strand-switching 5' mark, nanopore. Brain, testis and sperm (2 replicates each) are being downloaded.</li>
-<li>TERA-seq (true end-to-end RNA sequencing; Ibrahim et al. 2021, NAR, <a href="https://doi.org/10.1093/nar/gkab713">doi:10.1093/nar/gkab713</a>): nanopore direct RNA with adapters ligated to both native ends. In its 5TERA3 libraries, total RNA depleted of rRNA and "abundant small, non-coding RNAs" is treated with RppH (RNA 5' pyrophosphohydrolase) before 5' adapter ligation, so triphosphate pol III ends can be marked too, and the 3' adapter is ligated with or without a poly(A) tail. Human HeLa only, so for Alu, not B2; whether the small-RNA depletion probes also removed 7SL-like (Alu) RNA is not established. Accession PRJNA673166 as given by the dataset search, not yet opened.</li>
+<li>TERA-seq (true end-to-end RNA sequencing; Ibrahim et al. 2021, NAR, <a href="https://doi.org/10.1093/nar/gkab713">doi:10.1093/nar/gkab713</a>): nanopore direct RNA with adapters ligated to both native ends. In its 5TERA3 libraries, total RNA depleted of rRNA and "abundant small, non-coding RNAs" is treated with RppH (RNA 5' pyrophosphohydrolase) before 5' adapter ligation, so triphosphate pol III ends can be marked too, and the 3' adapter is ligated with or without a poly(A) tail. Human HeLa only, so for Alu, not B2; whether the small-RNA depletion probes also removed 7SL-like (Alu) RNA is not established. The three 5TERA3 runs (SRR12961083, SRR12961082, SRR12961081; PRJNA673166) are being screened for Alu with the authors' own 5'-adapter trimming; in a 20,000-read test per run, whole 7SL molecules started at the trimmed 5' end, so the 5' mark works for pol III RNA.</li>
 </ul></section>""")
 
 os_rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(d, "data", "othersine_summary.tsv"), encoding="utf-8") if l.strip()]
