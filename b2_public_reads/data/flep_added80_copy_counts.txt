@@ -1,1 +1,1 @@
-copies with added molecules 223, with >= 2 added 20
+copies with added molecules 672, with >= 2 added 102

@@ -1,5 +1,35 @@
 CRR2020193.tsv cols1-22 identical to ends2
 CRR2020194.tsv cols1-22 identical to ends2
+CRR2020195.tsv DIFFERS
+CRR2020196.tsv DIFFERS
+CRR2020197.tsv DIFFERS
+CRR2020198.tsv DIFFERS
+CRR2020199.tsv DIFFERS
+CRR2020200.tsv DIFFERS
+CRR2020201.tsv DIFFERS
+CRR2020202.tsv DIFFERS
+CRR2020203.tsv DIFFERS
+CRR2020204.tsv DIFFERS
+CRR2020205.tsv DIFFERS
+CRR2020206.tsv DIFFERS
+CRR2020207.tsv DIFFERS
+CRR2020208.tsv DIFFERS
+CRR2020209.tsv DIFFERS
+CRR2020210.tsv DIFFERS
+CRR2020211.tsv DIFFERS
+CRR2020212.tsv DIFFERS
+CRR2020213.tsv DIFFERS
+CRR2020214.tsv DIFFERS
+CRR2020215.tsv DIFFERS
+CRR2020216.tsv DIFFERS
+CRR2020217.tsv DIFFERS
+CRR2020218.tsv DIFFERS
+CRR2020219.tsv DIFFERS
+CRR2020220.tsv DIFFERS
+CRR2020221.tsv DIFFERS
+CRR2020222.tsv DIFFERS
+CRR2020223.tsv DIFFERS
+CRR2020224.tsv DIFFERS
 CRR2020225.tsv cols1-22 identical to ends2
 CRR2020226.tsv cols1-22 identical to ends2
 CRR2020227.tsv cols1-22 identical to ends2
@@ -22,3 +52,93 @@ CRR2020228.tsv cols1-22 identical to ends2
   excess n=1824        7      339     1121      266       69       20        2   (anchor fail 234)
   noise pct 50/90/95/99/99.9/max: 2 15 23 44 165 380
   excess pct 50/90/95/99/max: 13 36 50 81 129
+== thyroid  tail_end: A_at_adapter 25705, ends_not_A 153584, no_adapter 11871
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=8579      143     3344     4605      435       44        4        4
+  excess n=2809       12      539     1683      415      124       25       11   (anchor fail 341)
+  noise pct 50/90/95/99/99.9/max: 2 17 27 46 79 182
+  excess pct 50/90/95/99/max: 13 38 54 86 225
+== thymus  tail_end: A_at_adapter 29710, ends_not_A 116959, no_adapter 11855
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=12792       82     5151     7083      424       44        5        3
+  excess n=4339       19      829     2644      645      163       32        7   (anchor fail 549)
+  noise pct 50/90/95/99/99.9/max: 1 14 21 39 74 185
+  excess pct 50/90/95/99/max: 12 35 49 78 156
+== heart  tail_end: A_at_adapter 24328, ends_not_A 51784, no_adapter 6519
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=5511       29     1954     3167      311       47        3        0
+  excess n=2549        7      361     1526      436      167       39       13   (anchor fail 298)
+  noise pct 50/90/95/99/99.9/max: 2 19 28 49 74 111
+  excess pct 50/90/95/99/max: 15 48 62 100 170
+== lung  tail_end: A_at_adapter 40946, ends_not_A 139559, no_adapter 15969
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=10224       99     3753     5763      533       64        4        8
+  excess n=5045       19      940     3032      778      203       61       12   (anchor fail 727)
+  noise pct 50/90/95/99/99.9/max: 2 18 27 46 85 214
+  excess pct 50/90/95/99/max: 13 37 53 88 176
+== liver  tail_end: A_at_adapter 8535, ends_not_A 25675, no_adapter 2264
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=3239       16     1059     1958      185       16        1        4
+  excess n=920        0      133      615      134       32        5        1   (anchor fail 124)
+  noise pct 50/90/95/99/99.9/max: 3 19 27 46 178 210
+  excess pct 50/90/95/99/max: 13 34 49 68 144
+== spleen  tail_end: A_at_adapter 13130, ends_not_A 91780, no_adapter 5788
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=4047       18     1514     2326      171       15        2        1
+  excess n=1645        7      330      993      217       73       20        5   (anchor fail 188)
+  noise pct 50/90/95/99/99.9/max: 2 16 24 39 64 142
+  excess pct 50/90/95/99/max: 12 37 54 92 167
+== pancreas  tail_end: A_at_adapter 8505, ends_not_A 26707, no_adapter 2105
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=1234       12      470      671       67       10        1        3
+  excess n=1423        4      108      766      401      120       19        5   (anchor fail 195)
+  noise pct 50/90/95/99/99.9/max: 2 18 29 53 177 187
+  excess pct 50/90/95/99/max: 21 51 65 88 150
+== stomach  tail_end: A_at_adapter 4448, ends_not_A 22924, no_adapter 2091
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=1717       12      583     1051       62        8        0        1
+  excess n=498        5       88      291       84       24        6        0   (anchor fail 52)
+  noise pct 50/90/95/99/99.9/max: 2 14 22 44 69 203
+  excess pct 50/90/95/99/max: 13 37 55 89 101
+== smallintestine  tail_end: A_at_adapter 23507, ends_not_A 129338, no_adapter 7651
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=4651       27     1546     2794      252       29        2        1
+  excess n=3310        8      600     1948      528      177       44        5   (anchor fail 309)
+  noise pct 50/90/95/99/99.9/max: 2 18 26 47 69 171
+  excess pct 50/90/95/99/max: 13 41 58 86 212
+== largeintestine  tail_end: A_at_adapter 25977, ends_not_A 76029, no_adapter 8612
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=4780       26     1607     2868      226       46        5        2
+  excess n=3525        8      763     2052      481      161       48       12   (anchor fail 409)
+  noise pct 50/90/95/99/99.9/max: 3 18 26 52 98 198
+  excess pct 50/90/95/99/max: 12 39 55 92 182
+== kidney  tail_end: A_at_adapter 66128, ends_not_A 116824, no_adapter 10609
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=6471       45     2261     3834      302       22        2        5
+  excess n=4426       18      877     2426      808      237       48       12   (anchor fail 438)
+  noise pct 50/90/95/99/99.9/max: 2 17 25 42 89 213
+  excess pct 50/90/95/99/max: 15 43 57 84 208
+== adrenalgland  tail_end: A_at_adapter 27667, ends_not_A 131802, no_adapter 10628
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=11703      125     4664     6299      554       52        4        5
+  excess n=4118        7      718     2485      665      188       47        8   (anchor fail 413)
+  noise pct 50/90/95/99/99.9/max: 2 16 25 43 71 204
+  excess pct 50/90/95/99/max: 13 40 54 88 237
+== muscle  tail_end: A_at_adapter 22466, ends_not_A 28989, no_adapter 3751
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=1586        8      486      982       93       12        2        3
+  excess n=2178        4      269     1284      430      149       32       10   (anchor fail 205)
+  noise pct 50/90/95/99/99.9/max: 3 19 28 53 192 1256
+  excess pct 50/90/95/99/max: 16 47 62 91 169
+== adipose  tail_end: A_at_adapter 32798, ends_not_A 87598, no_adapter 10002
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=9602       50     3202     5846      435       60        6        3
+  excess n=5728        7      769     3297     1195      357       87       16   (anchor fail 747)
+  noise pct 50/90/95/99/99.9/max: 2 17 25 44 78 708
+  excess pct 50/90/95/99/max: 16 46 61 95 207
+== bonemarrow  tail_end: A_at_adapter 49389, ends_not_A 209989, no_adapter 15467
+  bin            <-20   -20..0    1..24   25..50   51..80  81..120     >120
+  noise n=12027       37     4497     6991      442       49        3        8
+  excess n=5220       18      947     3187      806      203       53        6   (anchor fail 632)
+  noise pct 50/90/95/99/99.9/max: 2 15 23 41 75 202
+  excess pct 50/90/95/99/max: 13 36 51 85 146
