@@ -1,0 +1,17 @@
+group	mappable_only	copies	chip_reads	input_reads	pooled_ratio	share_bound	median_log2	wilcox_p_vs_background
+tRNA	FALSE	4784	497552	43883	7.16	0.0554	0	4.51e-10
+B2_liver_molecules	FALSE	3022	54141	24346	1.4	0.0318	0.036	1.38e-36
+B2_liver_added	FALSE	4	143	25	3.61	0.25	1.141	0.00847
+B2_liver_templated	FALSE	427	12877	3258	2.49	0.096	0.206	4.5e-25
+B2_liver_untailed	FALSE	834	21679	7165	1.91	0.0564	0.123	2.41e-27
+B2_liver_readthrough	FALSE	1090	25984	9270	1.77	0.0541	0.055	2.14e-20
+B2_other_tissues_only	FALSE	33110	439219	282770	0.98	0.0064	0	1.16e-10
+B2_background	FALSE	211668	2997896	1961027	0.96	0.0041	0	NA
+tRNA	TRUE	4543	496977	43883	7.15	0.0566	-0.008	3.43e-11
+B2_liver_molecules	TRUE	2884	53959	24346	1.4	0.0298	0.052	8.47e-38
+B2_liver_added	TRUE	3	143	25	3.61	0.3333	1.236	0.00289
+B2_liver_templated	TRUE	407	12860	3258	2.49	0.0983	0.219	7.86e-26
+B2_liver_untailed	TRUE	803	21653	7165	1.91	0.056	0.141	3.93e-28
+B2_liver_readthrough	TRUE	1045	25919	9270	1.76	0.0526	0.063	5.35e-22
+B2_other_tissues_only	TRUE	31720	437421	282770	0.98	0.0035	-0.023	7.12e-13
+B2_background	TRUE	188446	2990301	1961027	0.96	0.0027	-0.038	NA
