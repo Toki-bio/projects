@@ -1,0 +1,24 @@
+group	T_class	copies	with_flank_terminator	share
+== per group, all T classes
+placed_no_tail	ALL	53	27	0.509
+placed_no_tail	noPAS	1	0	0.000
+placed_no_tail	noPAS_ATTAAA	2	0	0.000
+placed_no_tail	PAS_noterm	7	3	0.429
+placed_no_tail	T-rudimentary	5	1	0.200
+placed_no_tail	T+strong	23	17	0.739
+placed_no_tail	T+weak	15	6	0.400
+placed_readthrough	ALL	140	36	0.257
+placed_readthrough	noPAS	4	1	0.250
+placed_readthrough	noPAS_ATTAAA	3	0	0.000
+placed_readthrough	PAS_noterm	38	7	0.184
+placed_readthrough	T-rudimentary	34	8	0.235
+placed_readthrough	T+strong	7	6	0.857
+placed_readthrough	T+weak	54	14	0.259
+proven_added	ALL	2237	1131	0.506
+proven_added	noPAS	49	14	0.286
+proven_added	noPAS_ATTAAA	16	3	0.188
+proven_added	PAS_noterm	69	14	0.203
+proven_added	T-rudimentary	105	22	0.210
+proven_added	T+strong	1341	939	0.700
+proven_added	T+weak	657	139	0.212
+== run of 4+ T within the 60 nt 3' of the copy, distinct copies
