@@ -354,6 +354,10 @@
     "log": [
       [
         "2026-12-11",
+        "Third sweep part. GenomeArk (public S3 listing; control Anolis_sagrei found): among Brachylophus, Iguana, Cyclura, Ctenosaura, Conolophus, Amblyrhynchus, Sauromalus, Dipsosaurus, Cachryx only Cyclura_pinguis is present. NCBI record GCA_030412105.1 (Cyclura pinguis hap1): sequences public since 2023-07-07, last_update 2026-10-24, no annotation, contig N50 112.8 Mb, scaffold N50 291.7 Mb; the reason for the update is not shown in the record. Abstracts read of the three preprints: Anegada iguana translocations = 21 microsatellites; I. delicatissima hybridization = behaviour reanalysis; 512 VGP genomes heterozygosity/ROH/PSMC vs extinction risk (full text not read, relatives included unknown). None brings Brachylophus data. CNGBdb NOT checked: the site needs the cookie/terms banner accepted before its search box works; owner approval needed. Conclusion so far: nothing new for Brachylophus or any iguanid genome since 2026-10-05 in NCBI, ENA, DToL, GenomeArk, preprints; CNGB open."
+      ],
+      [
+        "2026-12-11",
         "Second sweep part: ENA Portal (reads, assemblies, studies) and Europe PMC preprints (bioRxiv incl.). ENA = NCBI: same 466 Iguanidae runs, same 8 new Iguana iguana RNA-Seq runs (first_public 2026-10-16), same 6 assemblies; GCA_030412105 (Cyclura pinguis hap1) record updated 2026-10-23 (not looked into). DToL umbrella PRJEB40665 holds European squamates only, no iguanid. Since the project's last work (2026-02-04) the only new Iguanidae reads anywhere: Amblyrhynchus cristatus amplicon x110 (PRJEB93862, 2026-03-18) and the Iguana RNA-Seq. Preprints: none on Brachylophus (control: index finds the Galapagos iguana preprint 10.1101/2025.04.13.648612); relatives since 2025-10: Anegada iguana Cyclura translocation genetics 10.64898/2026.02.18.705091, Iguana delicatissima hybridization reanalysis 10.64898/2026.03.19.713079, 500-genome diversity vs extinction risk 10.64898/2026.08.14.744813 (titles only, not opened). Not checked: CNGB/GSA, GenomeArk, Zenodo."
       ],
       [
