@@ -307,7 +307,7 @@
     "slug": "iguana-assembly",
     "title": "Brachylophus fasciatus assembly and SINE scan",
     "status": "parked",
-    "updated": "2026-02-04",
+    "updated": "2026-12-11",
     "tags": [
       "genome assembly",
       "SINEs",
@@ -352,6 +352,10 @@
       "SINEderella_master.sh . scaffolds500.fasta Eryx_jayakari_SINEs.fas   # 2026-02 scan"
     ],
     "log": [
+      [
+        "2026-12-11",
+        "Public sweep (NCBI SRA, Assembly, PubMed; Iguanidae txid 8515; control: SRR5508305 and SRR32194107 both retrieved). Brachylophus: no new reads since SRR32194107 (2025-02-28), no assembly, no paper since 2025-10. Relatives with material new since 2026-10-05: only Iguana iguana RNA-Seq (8 runs, PRJNA894173, released 2026-10-10). Genomic data of relatives public earlier: Cyclura pinguis PacBio 189 Gb + Hi-C + GCA_030412105.1 (chromosome), Cachryx defensor WGS 8.3 Gb + GCA_047292395.1, Iguana iguana GCA_051529865.1 (chromosome, 2025-07), Iguana delicatissima GCA_948472985.1, Ctenosaura bakeri GCA_948474755.1. Not checked: ENA-only, DToL, CNGB/GSA, bioRxiv."
+      ],
       [
         "2026-10-05",
         "Monsoon copy compared: byte-identical scaffolds500.fasta; no local download needed."
