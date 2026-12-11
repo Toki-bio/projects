@@ -354,6 +354,10 @@
     "log": [
       [
         "2026-12-11",
+        "Second sweep part: ENA Portal (reads, assemblies, studies) and Europe PMC preprints (bioRxiv incl.). ENA = NCBI: same 466 Iguanidae runs, same 8 new Iguana iguana RNA-Seq runs (first_public 2026-10-16), same 6 assemblies; GCA_030412105 (Cyclura pinguis hap1) record updated 2026-10-23 (not looked into). DToL umbrella PRJEB40665 holds European squamates only, no iguanid. Since the project's last work (2026-02-04) the only new Iguanidae reads anywhere: Amblyrhynchus cristatus amplicon x110 (PRJEB93862, 2026-03-18) and the Iguana RNA-Seq. Preprints: none on Brachylophus (control: index finds the Galapagos iguana preprint 10.1101/2025.04.13.648612); relatives since 2025-10: Anegada iguana Cyclura translocation genetics 10.64898/2026.02.18.705091, Iguana delicatissima hybridization reanalysis 10.64898/2026.03.19.713079, 500-genome diversity vs extinction risk 10.64898/2026.08.14.744813 (titles only, not opened). Not checked: CNGB/GSA, GenomeArk, Zenodo."
+      ],
+      [
+        "2026-12-11",
         "Public sweep (NCBI SRA, Assembly, PubMed; Iguanidae txid 8515; control: SRR5508305 and SRR32194107 both retrieved). Brachylophus: no new reads since SRR32194107 (2025-02-28), no assembly, no paper since 2025-10. Relatives with material new since 2026-10-05: only Iguana iguana RNA-Seq (8 runs, PRJNA894173, released 2026-10-10). Genomic data of relatives public earlier: Cyclura pinguis PacBio 189 Gb + Hi-C + GCA_030412105.1 (chromosome), Cachryx defensor WGS 8.3 Gb + GCA_047292395.1, Iguana iguana GCA_051529865.1 (chromosome, 2025-07), Iguana delicatissima GCA_948472985.1, Ctenosaura bakeri GCA_948474755.1. Not checked: ENA-only, DToL, CNGB/GSA, bioRxiv."
       ],
       [
